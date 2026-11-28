@@ -15,12 +15,14 @@ public:
 
     [[nodiscard]] bool isValid() const noexcept
     {
-        return peepEventsPointer != nullptr;
+        return peepEventsPointer != nullptr && *peepEventsPointer != nullptr;
     }
 
     void enable() noexcept
     {
         assert(isValid());
+        if (!isValid())
+            return;
         original = *peepEventsPointer;
         *peepEventsPointer = &SDLHook_PeepEvents;
     }
@@ -28,7 +30,14 @@ public:
     void disable() const noexcept
     {
         assert(isValid());
+        if (!isValid() || !original)
+            return;
         *peepEventsPointer = original;
+    }
+
+    [[nodiscard]] bool isEnabled() const noexcept
+    {
+        return isValid() && original != nullptr && *peepEventsPointer == &SDLHook_PeepEvents;
     }
 
     sdl3::SDL_PeepEvents** peepEventsPointer{nullptr};
