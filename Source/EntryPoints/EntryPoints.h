@@ -28,7 +28,11 @@ int SDLHook_PeepEvents(void* events, int numevents, int action, unsigned minType
     if (initInProgress)
         finishInit(hookContext);
 
-    return hookContext.hooks().peepEventsHook.original(events, numevents, action, minType, maxType);
+    const auto original = hookContext.hooks().peepEventsHook.original;
+    if (!original)
+        return 0;
+
+    return original(events, numevents, action, minType, maxType);
 }
 
 [[NOINLINE]] void unload(auto& hookContext) noexcept
@@ -70,7 +74,10 @@ void ViewRenderHook_onRenderStart(cs2::CViewRender* thisptr) noexcept
 {
     HookContext<GlobalContext> hookContext;
     hookContext.clearRenderHookState();
-    hookContext.hooks().viewRenderHook.getOriginalOnRenderStart()(thisptr);
+    const auto originalOnRenderStart = hookContext.hooks().viewRenderHook.getOriginalOnRenderStart();
+    if (!originalOnRenderStart)
+        return;
+    originalOnRenderStart(thisptr);
     hookContext.make<InWorldPanels>().updateState();
     SoundWatcher<decltype(hookContext)> soundWatcher{hookContext.soundWatcherState(), hookContext};
     soundWatcher.update();

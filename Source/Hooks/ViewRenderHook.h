@@ -23,7 +23,7 @@ public:
 
     void uninstall() const noexcept
     {
-        if (viewRender && *viewRender)
+        if (viewRender && *viewRender && hook.wasEverInstalled())
             hook.uninstall(*reinterpret_cast<std::uintptr_t**>(*viewRender));
     }
 
@@ -34,8 +34,17 @@ public:
 
     void install() noexcept
     {
-        if (viewRender && *viewRender && hook.install(vmtLengthCalculator, *reinterpret_cast<std::uintptr_t**>(*viewRender))) {
+        if (!viewRender || !*viewRender)
+            return;
+
+        auto** vmt = reinterpret_cast<std::uintptr_t**>(*viewRender);
+        if (!vmt || !*vmt)
+            return;
+
+        if (hook.install(vmtLengthCalculator, *vmt)) {
             originalOnRenderStart = hook.hook(4, &ViewRenderHook_onRenderStart);
+            if (!originalOnRenderStart)
+                hook.uninstall(*vmt);
         }
     }
 
