@@ -50,7 +50,7 @@ public:
     {
         assert(wasEverInstalled());
         if (!vmtCopy.has_value() || !vmtLength || index >= static_cast<std::size_t>(*vmtLength))
-            return nullptr;
+            return GenericFunctionPointer{static_cast<void(*)()>(nullptr)};
 
         if (const auto replacementVmt = vmtCopy->getReplacementVmt())
             replacementVmt[index] = std::uintptr_t(static_cast<void(*)()>(replacementFunction));
