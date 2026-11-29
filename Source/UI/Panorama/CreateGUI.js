@@ -20,7 +20,7 @@ $.Osiris = (function () {
             rootPanel.visible = false;
             rootPanel.SetReadyForDisplay(false);
             return true;
-          } else if (newPanel.visible === true) {
+          } else if (rootPanel.visible === true) {
             $.DispatchEvent('MainMenuTabShown', 'OsirisMenuTab');
           }
         }
@@ -313,8 +313,8 @@ $.Osiris = (function () {
     $.Schedule(1.1, animateFireflies);
   };
 
-  createSunsetBackdrop();
-
+  // Keep the decorative backdrop out of the main-menu layout flow. It can cover
+  // or displace the navigation panels during initial construction.
   createNavbar();
 
   var settingContent = $.CreatePanel('Panel', $.Osiris.rootPanel, 'SettingsMenuContent', {

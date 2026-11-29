@@ -103,10 +103,15 @@ public:
     {
     }
 
-    void init(auto&& mainMenu) noexcept
+    [[nodiscard]] bool isInitialized() const noexcept
+    {
+        return state().guiPanelHandle.isValid();
+    }
+
+    bool init(auto&& mainMenu) noexcept
     {
         if (!mainMenu || state().guiPanelHandle.isValid())
-            return;
+            return state().guiPanelHandle.isValid();
 
         // ensure settings tab is loaded because we use CSS classes from settings
         // TODO: replace use of settings CSS classes with raw style properties
@@ -122,9 +127,19 @@ public:
 
         uiEngine().runScript(mainMenu, R"(
 (function () {
-  $('#JsSettings').FindChildInLayoutFile('OsirisMenuTab').SetParent($('#JsMainMenuContent'));
+  var menuTab = $('#JsSettings').FindChildInLayoutFile('OsirisMenuTab');
+  var mainMenuContent = $('#JsMainMenuContent');
+  var settingsNav = $.GetContextPanel().FindChildTraverse('MainMenuNavBarSettings');
+  if (!menuTab || !mainMenuContent || !settingsNav)
+      return;
 
-  var openMenuButton = $.CreatePanel('RadioButton', $.GetContextPanel().FindChildTraverse('MainMenuNavBarSettings').GetParent(), 'OsirisOpenMenuButton', {
+  menuTab.SetParent(mainMenuContent);
+
+  var existingButton = $.GetContextPanel().FindChildTraverse('OsirisOpenMenuButton');
+  if (existingButton)
+      return;
+
+  var openMenuButton = $.CreatePanel('RadioButton', settingsNav.GetParent(), 'OsirisOpenMenuButton', {
     class: "mainmenu-top-navbar__radio-iconbtn",
     group: "NavBar",
     onactivate: "MainMenu.NavigateToTab('OsirisMenuTab', '');"
@@ -142,19 +157,28 @@ public:
         if (const auto guiButtonPanel = mainMenu.findChildInLayoutFile("OsirisOpenMenuButton"))
             state().guiButtonHandle = guiButtonPanel.getHandle();
 
-        if (const auto guiPanel = mainMenu.findChildInLayoutFile("OsirisMenuTab")) {
-            state().guiPanelHandle = guiPanel.getHandle();
-            state().modelGlowPreviewPlayerLabelHandleTT = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerTTLabel").getHandle();
-            state().modelGlowPreviewPlayerLabelHandleCT = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerCTLabel").getHandle();
-            state().viewmodelPreviewPanelHandle = guiPanel.findChildInLayoutFile("ViewmodelPreview").getHandle();
+        const auto guiPanel = mainMenu.findChildInLayoutFile("OsirisMenuTab");
+        if (!guiPanel)
+            return false;
 
-            hookContext.template make<CombatTab>().init(guiPanel);
-            hookContext.template make<HudTab>().init(guiPanel);
-            hookContext.template make<VisualsTab>().init(guiPanel);
-            hookContext.template make<SoundTab>().init(guiPanel);
-        }
+        const auto ttLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerTTLabel");
+        const auto ctLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerCTLabel");
+        const auto viewmodelPreview = guiPanel.findChildInLayoutFile("ViewmodelPreview");
+        if (!ttLabel || !ctLabel || !viewmodelPreview)
+            return false;
+
+        state().guiPanelHandle = guiPanel.getHandle();
+        state().modelGlowPreviewPlayerLabelHandleTT = ttLabel.getHandle();
+        state().modelGlowPreviewPlayerLabelHandleCT = ctLabel.getHandle();
+        state().viewmodelPreviewPanelHandle = viewmodelPreview.getHandle();
+
+        hookContext.template make<CombatTab>().init(guiPanel);
+        hookContext.template make<HudTab>().init(guiPanel);
+        hookContext.template make<VisualsTab>().init(guiPanel);
+        hookContext.template make<SoundTab>().init(guiPanel);
 
         updateFromConfig();
+        return true;
     }
 
     template <typename ConfigVariable>

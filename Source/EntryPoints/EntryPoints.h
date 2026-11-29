@@ -9,12 +9,20 @@
 [[NOINLINE]] void finishInit(auto& hookContext)
 {
     hookContext.entityClassifier().init(hookContext);
-    if (const auto mainMenu{hookContext.patternSearchResults().template get<MainMenuPanelPointer>()}; mainMenu && *mainMenu)
-        hookContext.template make<PanoramaGUI>().init(hookContext.template make<PanoramaUiPanel>((*mainMenu)->uiPanel));
+
+    // The Panorama main menu is not guaranteed to exist when the first SDL event
+    // reaches us. Initialize the core once, but keep PeepEvents alive until the
+    // GUI has actually been created.
     hookContext.config().init();
     hookContext.config().scheduleLoad();
-    hookContext.hooks().peepEventsHook.disable();
     hookContext.hooks().viewRenderHook.install();
+
+    if (const auto mainMenu{hookContext.patternSearchResults().template get<MainMenuPanelPointer>()}; mainMenu && *mainMenu) {
+        hookContext.template make<PanoramaGUI>().init(hookContext.template make<PanoramaUiPanel>((*mainMenu)->uiPanel));
+    }
+
+    if (hookContext.template make<PanoramaGUI>().isInitialized())
+        hookContext.hooks().peepEventsHook.disable();
 }
 
 int SDLHook_PeepEvents(void* events, int numevents, int action, unsigned minType, unsigned maxType) noexcept
@@ -25,8 +33,18 @@ int SDLHook_PeepEvents(void* events, int numevents, int action, unsigned minType
 
     HookContext<GlobalContext> hookContext;
 
-    if (initInProgress)
+    if (initInProgress) {
         finishInit(hookContext);
+    } else if (!hookContext.template make<PanoramaGUI>().isInitialized()) {
+        // The game can create the main menu after the global context is ready.
+        // Retry only the lightweight Panorama GUI step; all core initialization
+        // above is intentionally performed only once.
+        if (const auto mainMenu{hookContext.patternSearchResults().template get<MainMenuPanelPointer>()}; mainMenu && *mainMenu) {
+            hookContext.template make<PanoramaGUI>().init(hookContext.template make<PanoramaUiPanel>((*mainMenu)->uiPanel));
+            if (hookContext.template make<PanoramaGUI>().isInitialized())
+                hookContext.hooks().peepEventsHook.disable();
+        }
+    }
 
     const auto original = hookContext.hooks().peepEventsHook.original;
     if (!original)
