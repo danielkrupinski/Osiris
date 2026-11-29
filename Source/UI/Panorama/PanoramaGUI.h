@@ -118,13 +118,45 @@ public:
         uiEngine().runScript(mainMenu, "if (!$('#JsSettings')) MainMenu.NavigateToTab('JsSettings', 'settings/settings');");
 
         const auto settings = mainMenu.findChildInLayoutFile("JsSettings");
-        if (settings)
-            state().settingsPanelHandle = settings.getHandle();
+        if (!settings)
+            return false;
 
-        uiEngine().runScript(settings, reinterpret_cast<const char*>(
+        state().settingsPanelHandle = settings.getHandle();
+
+        // CreateGUI must execute in the settings panel context. Keep the root
+        // panel there until its native handles have been captured: after it is
+        // reparented into JsMainMenuContent, findChildInLayoutFile() correctly
+        // stops at that layout boundary and can no longer discover it.
+        if (!settings.findChildInLayoutFile("OsirisMenuTab")) {
+            uiEngine().runScript(settings, reinterpret_cast<const char*>(
 #include "CreateGUI.js"
 ));
+        }
 
+        const auto guiPanel = settings.findChildInLayoutFile("OsirisMenuTab");
+        if (!guiPanel)
+            return false;
+
+        const auto ttLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerTTLabel");
+        const auto ctLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerCTLabel");
+        const auto viewmodelPreview = guiPanel.findChildInLayoutFile("ViewmodelPreview");
+        if (!ttLabel || !ctLabel || !viewmodelPreview)
+            return false;
+
+        state().guiPanelHandle = guiPanel.getHandle();
+        state().modelGlowPreviewPlayerLabelHandleTT = ttLabel.getHandle();
+        state().modelGlowPreviewPlayerLabelHandleCT = ctLabel.getHandle();
+        state().viewmodelPreviewPanelHandle = viewmodelPreview.getHandle();
+
+        hookContext.template make<CombatTab>().init(guiPanel);
+        hookContext.template make<HudTab>().init(guiPanel);
+        hookContext.template make<VisualsTab>().init(guiPanel);
+        hookContext.template make<SoundTab>().init(guiPanel);
+
+        updateFromConfig();
+
+        // Reparent only after native handles have been captured. This also
+        // makes retries safe if the settings panel appears a few frames late.
         uiEngine().runScript(mainMenu, R"(
 (function () {
   var menuTab = $('#JsSettings').FindChildInLayoutFile('OsirisMenuTab');
@@ -157,27 +189,6 @@ public:
         if (const auto guiButtonPanel = mainMenu.findChildInLayoutFile("OsirisOpenMenuButton"))
             state().guiButtonHandle = guiButtonPanel.getHandle();
 
-        const auto guiPanel = mainMenu.findChildInLayoutFile("OsirisMenuTab");
-        if (!guiPanel)
-            return false;
-
-        const auto ttLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerTTLabel");
-        const auto ctLabel = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerCTLabel");
-        const auto viewmodelPreview = guiPanel.findChildInLayoutFile("ViewmodelPreview");
-        if (!ttLabel || !ctLabel || !viewmodelPreview)
-            return false;
-
-        state().guiPanelHandle = guiPanel.getHandle();
-        state().modelGlowPreviewPlayerLabelHandleTT = ttLabel.getHandle();
-        state().modelGlowPreviewPlayerLabelHandleCT = ctLabel.getHandle();
-        state().viewmodelPreviewPanelHandle = viewmodelPreview.getHandle();
-
-        hookContext.template make<CombatTab>().init(guiPanel);
-        hookContext.template make<HudTab>().init(guiPanel);
-        hookContext.template make<VisualsTab>().init(guiPanel);
-        hookContext.template make<SoundTab>().init(guiPanel);
-
-        updateFromConfig();
         return true;
     }
 
