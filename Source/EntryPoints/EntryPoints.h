@@ -6,6 +6,8 @@
 #include "Features/Visuals/Wallhack/Wallhack.h"
 #include "Features/Combat/Fly/Fly.h"
 
+#include <chrono>
+
 [[NOINLINE]] void finishInit(auto& hookContext)
 {
     hookContext.entityClassifier().init(hookContext);
@@ -36,13 +38,18 @@ int SDLHook_PeepEvents(void* events, int numevents, int action, unsigned minType
     if (initInProgress) {
         finishInit(hookContext);
     } else if (!hookContext.template make<PanoramaGUI>().isInitialized()) {
-        // The game can create the main menu after the global context is ready.
-        // Retry only the lightweight Panorama GUI step; all core initialization
-        // above is intentionally performed only once.
-        if (const auto mainMenu{hookContext.patternSearchResults().template get<MainMenuPanelPointer>()}; mainMenu && *mainMenu) {
-            hookContext.template make<PanoramaGUI>().init(hookContext.template make<PanoramaUiPanel>((*mainMenu)->uiPanel));
-            if (hookContext.template make<PanoramaGUI>().isInitialized())
-                hookContext.hooks().peepEventsHook.disable();
+        // SDL_PeepEvents can be called very frequently. A failed Panorama
+        // initialization must not execute scripts and traverse the panel tree
+        // on every event; retry at a bounded interval instead.
+        static auto nextGuiInitAttempt = std::chrono::steady_clock::time_point{};
+        const auto now = std::chrono::steady_clock::now();
+        if (now >= nextGuiInitAttempt) {
+            nextGuiInitAttempt = now + std::chrono::milliseconds{750};
+            if (const auto mainMenu{hookContext.patternSearchResults().template get<MainMenuPanelPointer>()}; mainMenu && *mainMenu) {
+                hookContext.template make<PanoramaGUI>().init(hookContext.template make<PanoramaUiPanel>((*mainMenu)->uiPanel));
+                if (hookContext.template make<PanoramaGUI>().isInitialized())
+                    hookContext.hooks().peepEventsHook.disable();
+            }
         }
     }
 
