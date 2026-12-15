@@ -1,0 +1,110 @@
+diff --git a/googlemock/CMakeLists.txt b/googlemock/CMakeLists.txt
+index 33ec9636..99352732 100644
+--- a/googlemock/CMakeLists.txt
++++ b/googlemock/CMakeLists.txt
+@@ -72,7 +72,6 @@ set(gmock_build_include_dirs
+   "${gmock_SOURCE_DIR}/include"
+   "${gmock_SOURCE_DIR}"
+   "${gtest_include_dirs}")
+-include_directories(${gmock_build_include_dirs})
+ 
+ ########################################################################
+ #
+@@ -101,6 +100,8 @@ else()
+   target_link_libraries(gmock_main PUBLIC gmock)
+   set_target_properties(gmock_main PROPERTIES VERSION ${GOOGLETEST_VERSION})
+ endif()
++target_include_directories(gmock PRIVATE ${gmock_build_include_dirs})
++target_include_directories(gmock_main PRIVATE ${gmock_build_include_dirs})
+ 
+ string(REPLACE ";" "$<SEMICOLON>" dirs "${gmock_build_include_dirs}")
+ target_include_directories(gmock SYSTEM INTERFACE
+@@ -179,6 +180,14 @@ if (gmock_build_tests)
+     cxx_library(gmock_main_no_rtti "${cxx_no_rtti}" src/gmock_main.cc)
+     target_link_libraries(gmock_main_no_rtti PUBLIC gmock)
+   endif()
++  target_include_directories(gmock_main_no_exception PRIVATE ${gmock_build_include_dirs})
++  target_include_directories(gmock_main_no_exception SYSTEM INTERFACE
++    "$<BUILD_INTERFACE:${dirs}>"
++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
++  target_include_directories(gmock_main_no_rtti PRIVATE ${gmock_build_include_dirs})
++  target_include_directories(gmock_main_no_rtti SYSTEM INTERFACE
++    "$<BUILD_INTERFACE:${dirs}>"
++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+   cxx_test_with_flags(gmock-more-actions_no_exception_test "${cxx_no_exception}"
+     gmock_main_no_exception test/gmock-more-actions_test.cc)
+ 
+@@ -187,6 +196,10 @@ if (gmock_build_tests)
+ 
+   cxx_shared_library(shared_gmock_main "${cxx_default}"
+     "${gtest_dir}/src/gtest-all.cc" src/gmock-all.cc src/gmock_main.cc)
++  target_include_directories(shared_gmock_main PRIVATE ${gmock_build_include_dirs})
++  target_include_directories(shared_gmock_main SYSTEM INTERFACE
++    "$<BUILD_INTERFACE:${dirs}>"
++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+ 
+   # Tests that a binary can be built with Google Mock as a shared library. On
+   # some system configurations, it may not possible to run the binary without
+diff --git a/googletest/CMakeLists.txt b/googletest/CMakeLists.txt
+index 64c0510c..4109d787 100644
+--- a/googletest/CMakeLists.txt
++++ b/googletest/CMakeLists.txt
+@@ -110,7 +110,6 @@ endif()
+ set(gtest_build_include_dirs
+   "${gtest_SOURCE_DIR}/include"
+   "${gtest_SOURCE_DIR}")
+-include_directories(${gtest_build_include_dirs})
+ 
+ ########################################################################
+ #
+@@ -121,6 +120,7 @@ include_directories(${gtest_build_include_dirs})
+ # are used for other targets, to ensure that gtest can be compiled by a user
+ # aggressive about warnings.
+ cxx_library(gtest "${cxx_strict}" src/gtest-all.cc)
++target_include_directories(gtest PRIVATE ${gtest_build_include_dirs})
+ set_target_properties(gtest PROPERTIES VERSION ${GOOGLETEST_VERSION})
+ if(GTEST_HAS_ABSL)
+   target_compile_definitions(gtest PUBLIC GTEST_HAS_ABSL=1)
+@@ -136,6 +136,7 @@ if(GTEST_HAS_ABSL)
+   )
+ endif()
+ cxx_library(gtest_main "${cxx_strict}" src/gtest_main.cc)
++target_include_directories(gtest_main PRIVATE ${gtest_build_include_dirs})
+ set_target_properties(gtest_main PROPERTIES VERSION ${GOOGLETEST_VERSION})
+ string(REPLACE ";" "$<SEMICOLON>" dirs "${gtest_build_include_dirs}")
+ target_include_directories(gtest SYSTEM INTERFACE
+@@ -230,11 +231,23 @@ if (gtest_build_tests)
+   if (NOT MSVC OR MSVC_VERSION GREATER 1310)
+     cxx_library(gtest_no_exception "${cxx_no_exception}"
+       src/gtest-all.cc)
++    target_include_directories(gtest_no_exception PRIVATE ${gtest_build_include_dirs})
++    target_include_directories(gtest_no_exception SYSTEM INTERFACE
++      "$<BUILD_INTERFACE:${dirs}>"
++      "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+     cxx_library(gtest_main_no_exception "${cxx_no_exception}"
+       src/gtest-all.cc src/gtest_main.cc)
++    target_include_directories(gtest_main_no_exception PRIVATE ${gtest_build_include_dirs})
++    target_include_directories(gtest_main_no_exception SYSTEM INTERFACE
++      "$<BUILD_INTERFACE:${dirs}>"
++      "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+   endif()
+   cxx_library(gtest_main_no_rtti "${cxx_no_rtti}"
+     src/gtest-all.cc src/gtest_main.cc)
++  target_include_directories(gtest_main_no_rtti PRIVATE ${gtest_build_include_dirs})
++  target_include_directories(gtest_main_no_rtti SYSTEM INTERFACE
++    "$<BUILD_INTERFACE:${dirs}>"
++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+ 
+   cxx_test_with_flags(gtest-death-test_ex_nocatch_test
+     "${cxx_exception} -DGTEST_ENABLE_CATCH_EXCEPTIONS_=0"
+@@ -248,6 +261,10 @@ if (gtest_build_tests)
+ 
+   cxx_shared_library(gtest_dll "${cxx_default}"
+     src/gtest-all.cc src/gtest_main.cc)
++  target_include_directories(gtest_dll PRIVATE ${gtest_build_include_dirs})
++  target_include_directories(gtest_dll SYSTEM INTERFACE
++    "$<BUILD_INTERFACE:${dirs}>"
++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+ 
+   cxx_executable_with_flags(gtest_dll_test_ "${cxx_default}"
+     gtest_dll test/gtest_all_test.cc)
