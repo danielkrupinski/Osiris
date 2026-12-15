@@ -7,6 +7,6 @@ struct HostageServicesPatterns {
     [[nodiscard]] static consteval auto addClientPatterns(auto clientPatterns) noexcept
     {
         return clientPatterns
-            .template addPattern<OffsetToCarriedHostage, CodePattern{"07 C7 47 ? FF FF FF FF C3"}.add(3).read()>();
+            .template addPattern<OffsetToCarriedHostage, "07 C7 47 ? FF FF FF FF C3"_patt.add(3).read()>();
     }
 };

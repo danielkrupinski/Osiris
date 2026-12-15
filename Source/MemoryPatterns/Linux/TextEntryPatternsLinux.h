@@ -7,6 +7,6 @@ struct TextEntryPatterns {
     [[nodiscard]] static consteval auto addClientPatterns(auto clientPatterns) noexcept
     {
         return clientPatterns
-            .template addPattern<TextEntrySetTextFunction, CodePattern{"8B BF ? ? ? ? E8 ? ? ? ? B8"}.add(7).abs()>();
+            .template addPattern<TextEntrySetTextFunction, "8B BF ? ? ? ? E8 ? ? ? ? B8"_patt.add(7).abs()>();
     }
 };

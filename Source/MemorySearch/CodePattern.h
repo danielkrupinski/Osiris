@@ -42,3 +42,9 @@ struct CodePattern {
 private:
     void error(const char*);
 };
+
+template <CodePattern Pattern>
+consteval auto operator ""_patt()
+{
+    return Pattern;
+}
