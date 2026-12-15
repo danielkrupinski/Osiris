@@ -17,12 +17,17 @@ public:
     [[nodiscard]] MemoryValidationStatus checkSoundChannelInfo1SizeValid()
     {
         auto& status = hookContext.gameMemoryValidatorState().soundChannelInfo1SizeStatus;
-        if (status != MemoryValidationStatus::Unvalidated)
-            return status;
+        if (status == MemoryValidationStatus::Unvalidated)
+            status = validateSoundChannelInfo1Size();
+        return status;
+    }
 
+private:
+    [[nodiscard]] [[NOINLINE]] MemoryValidationStatus validateSoundChannelInfo1Size()
+    {
         auto soundChannels = hookContext.patternSearchResults().template get<SoundChannelsPointer>();
         if (!soundChannels || !*soundChannels)
-            return status;
+            return MemoryValidationStatus::Unvalidated;
 
         int checkedChannelInfos = 0;
 
@@ -32,21 +37,16 @@ public:
             if (!channel.sfx)
                 continue;
 
-            if (!PlatformMemory::isMemoryReadable(reinterpret_cast<std::uintptr_t>(channel.sfx))) {
-                status = MemoryValidationStatus::Nok;
-                return status;
-            }
+            if (!PlatformMemory::isMemoryReadable(reinterpret_cast<std::uintptr_t>(channel.sfx)))
+                return MemoryValidationStatus::Nok;
 
             ++checkedChannelInfos;
-            if (checkedChannelInfos > 1) {
-                status = MemoryValidationStatus::Ok;
-                return status;
-            }
+            if (checkedChannelInfos > 1)
+                return MemoryValidationStatus::Ok;
         }
 
-        return status;
+        return MemoryValidationStatus::Unvalidated;
     }
 
-private:
     HookContext& hookContext;
 };
