@@ -7,8 +7,8 @@ struct SceneSystemPatterns {
     [[nodiscard]] static consteval auto addSceneSystemPatterns(auto sceneSystemPatterns) noexcept
     {
         return sceneSystemPatterns
-            .template addPattern<SceneSystemPointer, "? ? ? ? F6 84 02 ? ? ? ? ? 75 ? 66"_patt.abs()>()
-            .template addPattern<DeleteSceneObjectFunctionPointer, "55 48 8D 05 ? ? ? ? 48 89 E5 41 56 41 55 41 54 53 48 83"_patt>()
-            .template addPattern<AllocateAttributeListFunctionPointer, "55 BF ? ? ? ? 48 89 E5 41 55 41 54 49"_patt>();
+            .ADD_PATTERN(SceneSystemPointer, "? ? ? ? F6 84 02 ? ? ? ? ? 75 ? 66"_patt.abs())
+            .ADD_PATTERN(DeleteSceneObjectFunctionPointer, "55 48 8D 05 ? ? ? ? 48 89 E5 41 56 41 55 41 54 53 48 83"_patt)
+            .ADD_PATTERN(AllocateAttributeListFunctionPointer, "55 BF ? ? ? ? 48 89 E5 41 55 41 54 49"_patt);
     }
 };

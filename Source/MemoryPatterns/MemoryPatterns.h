@@ -1,10 +1,14 @@
 #pragma once
 
+#define ADD_PATTERN(patternType, pattern) template addPattern<patternType, pattern>()
+
 #if IS_WIN64()
 #include "Windows/WindowsPatterns.h"
 #elif IS_LINUX()
 #include "Linux/LinuxPatterns.h"
 #endif
+
+#undef ADD_PATTERN
 
 #include "PatternFinders.h"
 

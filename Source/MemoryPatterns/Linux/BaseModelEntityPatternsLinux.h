@@ -7,6 +7,6 @@ struct BaseModelEntityPatterns {
     [[nodiscard]] static consteval auto addClientPatterns(auto clientPatterns) noexcept
     {
         return clientPatterns
-            .template addPattern<OffsetToGlowProperty, "90 ? ? ? ? 4C 89 E6 48 8D B8 ? ? ? ?"_patt.add(11).read()>();
+            .ADD_PATTERN(OffsetToGlowProperty, "90 ? ? ? ? 4C 89 E6 48 8D B8 ? ? ? ?"_patt.add(11).read());
     }
 };

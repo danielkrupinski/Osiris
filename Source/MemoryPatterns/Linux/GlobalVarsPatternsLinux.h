@@ -7,6 +7,6 @@ struct GlobalVarsPatterns {
     [[nodiscard]] static consteval auto addClientPatterns(auto clientPatterns) noexcept
     {
         return clientPatterns
-            .template addPattern<OffsetToFrametime, "5D C8 F3 0F 10 40 ?"_patt.add(6).read()>();
+            .ADD_PATTERN(OffsetToFrametime, "5D C8 F3 0F 10 40 ?"_patt.add(6).read());
     }
 };

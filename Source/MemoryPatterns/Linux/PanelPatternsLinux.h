@@ -7,6 +7,6 @@ struct PanelPatterns {
     [[nodiscard]] static consteval auto addClientPatterns(auto clientPatterns) noexcept
     {
         return clientPatterns
-            .template addPattern<PanelConstructorPointer, "55 48 89 E5 41 55 49 89 FD BF ? ? ? ? 41 54 49 89 F4 53 48 83 EC ? E8 ? ? ? ? 4C 89 E9"_patt>();
+            .ADD_PATTERN(PanelConstructorPointer, "55 48 89 E5 41 55 49 89 FD BF ? ? ? ? 41 54 49 89 F4 53 48 83 EC ? E8 ? ? ? ? 4C 89 E9"_patt);
     }
 };
