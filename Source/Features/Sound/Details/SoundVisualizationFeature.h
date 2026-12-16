@@ -64,7 +64,7 @@ private:
         if constexpr (std::is_same_v<SoundType, BombBeepSound>)
             return GET_CONFIG_VAR(BombBeepSoundVisualizationEnabled);
         else if constexpr (std::is_same_v<SoundType, BombDefuseSound>)
-            return GET_CONFIG_VAR(BombBeepSoundVisualizationEnabled);
+            return GET_CONFIG_VAR(BombDefuseSoundVisualizationEnabled);
         else if constexpr (std::is_same_v<SoundType, BombPlantSound>)
             return GET_CONFIG_VAR(BombPlantSoundVisualizationEnabled);
         else if constexpr (std::is_same_v<SoundType, FootstepSound>)
