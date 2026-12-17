@@ -122,7 +122,7 @@ private:
         return x & (kNumSlots - 1);
     }
 
-    [[nodiscard]] static constexpr std::size_t hash(const cs2::CEntityClass* entityClass) noexcept
+    [[nodiscard]] static std::size_t hash(const cs2::CEntityClass* entityClass) noexcept
     {
         return modNumSlots((reinterpret_cast<std::uintptr_t>(entityClass) * 0x9E3779B97F4A7C15ULL) >> 56);
     }
