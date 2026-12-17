@@ -20,26 +20,14 @@ public:
 
     void update(auto&& playerPawn) const noexcept
     {
-        const auto bombIconPanelVisibility = bombIconPanel().update(playerPawn);
-        activeWeaponIconPanel().update(playerPawn, bombIconPanelVisibility);
+        auto&& panel = hookContext.template make<PanoramaUiPanel>(uiPanel);
+        auto&& childPanels = panel.children();
+
+        const auto bombIconPanelVisibility = hookContext.template make<PlayerBombIconPanel>(childPanels[1]).update(playerPawn);
+        hookContext.template make<PlayerActiveWeaponIconPanel>(childPanels[0]).update(playerPawn, bombIconPanelVisibility);
     }
 
 private:
-    [[nodiscard]] decltype(auto) activeWeaponIconPanel() const noexcept
-    {
-        return hookContext.template make<PlayerActiveWeaponIconPanel>(panel().children()[0]);
-    }
-
-    [[nodiscard]] decltype(auto) bombIconPanel() const noexcept
-    {
-        return hookContext.template make<PlayerBombIconPanel>(panel().children()[1]);
-    }
-
-    [[nodiscard]] decltype(auto) panel() const noexcept
-    {
-        return hookContext.template make<PanoramaUiPanel>(uiPanel);
-    }
-
     HookContext& hookContext;
     cs2::CUIPanel* uiPanel;
 };
