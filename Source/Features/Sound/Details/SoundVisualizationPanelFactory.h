@@ -15,16 +15,15 @@
 template <typename HookContext>
 class SoundVisualizationPanelFactory {
 public:
-    SoundVisualizationPanelFactory(HookContext& hookContext, cs2::CUIPanel& parentPanel) noexcept
+    SoundVisualizationPanelFactory(HookContext& hookContext) noexcept
         : hookContext{hookContext}
-        , parentPanel{parentPanel}
     {
     }
 
-    [[nodiscard]] decltype(auto) createSoundVisualizationPanel(const SoundVisualizationPanelProperties& properties) const noexcept
+    [[nodiscard]] decltype(auto) createSoundVisualizationPanel(auto&& parentPanel, const SoundVisualizationPanelProperties& properties) const noexcept
     {
         auto&& panelFactory = hookContext.panelFactory();
-        auto&& containerPanel = panelFactory.createPanel(&parentPanel).uiPanel();
+        auto&& containerPanel = panelFactory.createPanel(parentPanel).uiPanel();
 
         containerPanel.setWidth(cs2::CUILength::pixels(kWidth));
         containerPanel.setHeight(cs2::CUILength::pixels(kHeight));
@@ -71,5 +70,4 @@ private:
     static constexpr auto kHeight{256};
 
     HookContext& hookContext;
-    cs2::CUIPanel& parentPanel;
 };

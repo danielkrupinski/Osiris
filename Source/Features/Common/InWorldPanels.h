@@ -95,8 +95,8 @@ private:
     template <typename Type>
     [[nodiscard]] decltype(auto) createSoundVisualizationPanel(auto&& parent) const noexcept
     {
-        return hookContext.template make<SoundVisualizationPanelFactory>(*static_cast<cs2::CUIPanel*>(parent))
-            .createSoundVisualizationPanel(Type::soundVisualizationPanelProperties());
+        return hookContext.template make<SoundVisualizationPanelFactory>()
+            .createSoundVisualizationPanel(parent, Type::soundVisualizationPanelProperties());
     }
 
     [[nodiscard]] decltype(auto) createPlayerInfoPanel(auto&& parent) const noexcept
