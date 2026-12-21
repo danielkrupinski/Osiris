@@ -17,39 +17,41 @@ public:
     {
     }
 
-    void update(auto&& playerPawn, Visibility bombIconVisibility) const noexcept
+    void update(auto&& playerPawn, Visibility bombIconVisibility) const
     {
-        if (!GET_CONFIG_VAR(player_info_vars::ActiveWeaponIconEnabled) || (bombIconVisibility == Visibility::Visible && playerPawn.getActiveWeapon().template is<C4>())) {
-            panel().setVisible(false);
+        const auto weaponName = getActiveWeaponName(playerPawn, bombIconVisibility);
+        auto&& panel = hookContext.template make<PanoramaUiPanel>(uiPanel);
+        panel.setVisible(weaponName != nullptr);
+
+        if (weaponName == nullptr)
             return;
-        }
-
-        auto weaponName = CString{playerPawn.getActiveWeapon().getName()};
-        if (!weaponName.string)
-            return;
-        weaponName.skipPrefix("weapon_");
-
-        panel().setVisible(true);
-
+  
         StringBuilderStorage<100> weaponIconPathStorage;
         auto weaponIconPathBuilder = weaponIconPathStorage.builder();
-        weaponIconPathBuilder.put("s2r://panorama/images/icons/equipment/", weaponName.string, ".svg");
+        weaponIconPathBuilder.put("s2r://panorama/images/icons/equipment/", weaponName, ".svg");
         const auto weaponIconPath = weaponIconPathBuilder.cstring();
 
-        auto&& weaponIconImagePanel = panel().clientPanel().template as<ImagePanel>();
-        if (shouldUpdateImagePanel(weaponIconImagePanel, weaponIconPath))
+        auto&& weaponIconImagePanel = panel.clientPanel().template as<ImagePanel>();
+        if (weaponIconImagePanel.getImagePath() != weaponIconPath)
             weaponIconImagePanel.setImageSvg(weaponIconPath, 24);
     }
 
 private:
-    [[nodiscard]] bool shouldUpdateImagePanel(auto&& imagePanel, const char* newImagePath) const noexcept
+    [[nodiscard]] const char* getActiveWeaponName(auto&& playerPawn, Visibility bombIconVisibility) const
     {
-        return imagePanel.getImagePath() != newImagePath;
-    }
+        if (!GET_CONFIG_VAR(player_info_vars::ActiveWeaponIconEnabled))
+            return nullptr;
 
-    [[nodiscard]] decltype(auto) panel() const noexcept
-    {
-        return hookContext.template make<PanoramaUiPanel>(uiPanel);
+        auto&& activeWeapon = playerPawn.getActiveWeapon();
+        if (bombIconVisibility == Visibility::Visible && activeWeapon.template is<C4>())
+            return nullptr;
+
+        auto weaponName = CString{activeWeapon.getName()};
+        if (!weaponName.string)
+            return nullptr;
+
+        weaponName.skipPrefix("weapon_");
+        return weaponName.string;
     }
 
     HookContext& hookContext;
