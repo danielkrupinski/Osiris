@@ -1906,6 +1906,9 @@
     <ClInclude Include="Platform\PlatformMemory.h">
       <Filter>Platform</Filter>
     </ClInclude>
+    <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelFactory.h">
+      <Filter>Features\Hud\DefusingAlert</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="UI\Panorama\CreateGUI.js">

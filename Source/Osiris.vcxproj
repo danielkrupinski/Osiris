@@ -144,6 +144,7 @@
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertConfigVariables.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertContext.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanel.h" />
+    <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelFactory.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelParams.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertState.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingCountdownTextPanel.h" />
