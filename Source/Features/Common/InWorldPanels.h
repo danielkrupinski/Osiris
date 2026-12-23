@@ -13,7 +13,7 @@
 #include <Features/Visuals/PlayerInfoInWorld/PlayerInfoPanelTypes.h>
 #include <GameClient/Panorama/PanelHandle.h>
 #include <GameClient/Panorama/PanoramaUiPanel.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "InWorldPanelIndex.h"
 #include "InWorldPanelListEntry.h"
@@ -48,10 +48,10 @@ public:
     [[nodiscard]] decltype(auto) getNextSoundVisualizationPanel() const noexcept
     {
         if (auto&& existingPanel = getNextExistingPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]))
-            return utils::lvalue<decltype(existingPanel)>(existingPanel);
+            return utils::valueOrRef<decltype(existingPanel)>(existingPanel);
         auto&& newPanel = createSoundVisualizationPanel<Type>(getOrCreateContainerPanel());
         registerNewPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]);
-        return utils::lvalue<decltype(newPanel)>(newPanel);
+        return utils::valueOrRef<decltype(newPanel)>(newPanel);
     }
 
     void hideUnusedPanels() const noexcept
@@ -104,7 +104,7 @@ private:
         auto&& factory = hookContext.template make<PlayerInfoInWorldPanelFactory>();
         auto&& containerPanel = factory.createContainerPanel(parent);
         createPanels(std::type_identity<PlayerInfoPanelTypes<HookContext>>{}, factory, containerPanel);
-        return utils::lvalue<decltype(containerPanel)>(containerPanel);
+        return utils::valueOrRef<decltype(containerPanel)>(containerPanel);
     }
 
     template <typename... PanelTypes>
@@ -131,7 +131,7 @@ private:
                 activatePanel(panel);
                 nextPanelEntry.markPanelActive();
             }
-            return utils::lvalue<decltype(panel)>(panel);
+            return utils::valueOrRef<decltype(panel)>(panel);
         }
         return hookContext.template make<PanoramaUiPanel>(nullptr);
     }

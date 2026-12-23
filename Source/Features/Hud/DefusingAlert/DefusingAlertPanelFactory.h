@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "DefusingAlertPanelParams.h"
 
@@ -33,7 +33,7 @@ public:
         panel.setHeight(cs2::CUILength::pixels(35));
         panel.setPosition(cs2::CUILength::pixels(0), cs2::CUILength::pixels(100));
         panel.setMargin(PanelMarginParams{.marginLeft = cs2::CUILength::pixels(1), .marginRight = cs2::CUILength::pixels(1)});
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
     decltype(auto) createIconPanel(auto&& containerPanel) const
@@ -46,7 +46,7 @@ public:
         auto&& uiPanel = imagePanel.uiPanel();
         uiPanel.setAlign(kAlignment);
         uiPanel.setMargin(kMargin);
-        return utils::lvalue<decltype(uiPanel)>(uiPanel);
+        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
     }
 
     decltype(auto) createTimerPanel(auto&& containerPanel) const
@@ -60,7 +60,7 @@ public:
         panel.setColor(kColor);
         panel.setAlign(kAlignment);
         panel.setTextAlign(kTextAlign);
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
 private:

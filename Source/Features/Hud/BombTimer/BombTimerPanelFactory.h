@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "BombTimerPanelParams.h"
 
@@ -21,7 +21,7 @@ public:
         panel.setWidth(kWidth);
         panel.setHeight(kHeight);
         panel.setVisible(false);
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
     decltype(auto) createBombsiteIconPanel(auto&& parentPanel) const noexcept
@@ -33,7 +33,7 @@ public:
         panel.setHeight(kHeight);
         panel.setAlign(kAlignment);
         panel.setMargin(kMargin);
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
     decltype(auto) createTimerTextPanel(auto&& parentPanel) const noexcept
@@ -47,7 +47,7 @@ public:
         panel.setColor(kColor);
         panel.setAlign(kAlignment);
         panel.setTextAlign(kTextAlign);
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
 private:

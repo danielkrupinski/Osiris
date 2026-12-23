@@ -18,7 +18,7 @@
 #include <GameClient/Panorama/PanelShadowParams.h>
 #include <MemoryPatterns/PatternTypes/PanelStylePatternTypes.h>
 #include <MemoryPatterns/PatternTypes/UiPanelPatternTypes.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "ClientPanel.h"
 #include "PanelStylePropertyFactory.h"
@@ -90,13 +90,13 @@ public:
 
         for (auto&& childPanel : childPanels) {
             if (std::strcmp(childPanel.getId(), childId) == 0)
-                return utils::lvalue<decltype(childPanel)>(childPanel);
+                return utils::valueOrRef<decltype(childPanel)>(childPanel);
         }
 
         for (auto&& childPanel : childPanels) {
             if (!childPanel.hasOwnLayoutFile().valueOr(true)) {
                 if (auto&& foundPanel = childPanel.findChildInLayoutFile(childId))
-                    return utils::lvalue<decltype(foundPanel)>(foundPanel);
+                    return utils::valueOrRef<decltype(foundPanel)>(foundPanel);
             }
         }
 

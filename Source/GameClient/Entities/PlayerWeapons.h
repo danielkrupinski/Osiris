@@ -4,7 +4,7 @@
 #include <CS2/Classes/Entities/C_BaseEntity.h>
 #include <CS2/Classes/EntitySystem/CEntityHandle.h>
 #include <GameClient/EntitySystem/EntitySystem.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "BaseEntity.h"
 
@@ -40,7 +40,7 @@ public:
         for (int i = 0; i < weaponHandles->size; ++i) {
             auto&& weapon = hookContext.template make<BaseEntity>(static_cast<cs2::C_BaseEntity*>(hookContext.template make<EntitySystem>().getEntityFromHandle(weaponHandles->memory[i]))).template cast<WeaponType>();
             if (weapon)
-                return utils::lvalue<decltype(weapon)>(weapon);
+                return utils::valueOrRef<decltype(weapon)>(weapon);
         }
         return hookContext.template make<WeaponType<HookContext>>(nullptr);
     }

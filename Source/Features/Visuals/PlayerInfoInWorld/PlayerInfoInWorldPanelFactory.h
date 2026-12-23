@@ -4,7 +4,7 @@
 #include <CS2/Panorama/CUIPanel.h>
 #include <GameClient/Panorama/ImagePanel.h>
 #include <GameClient/Panorama/PanoramaTransformations.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "ActiveWeaponAmmo/ActiveWeaponAmmoPanelParams.h"
 #include "ActiveWeaponAmmo/PlayerActiveWeaponAmmoPanel.h"
@@ -38,7 +38,7 @@ public:
         uiPanel.setPosition(kPositionX, kPositionY);
         uiPanel.setTransformOrigin(kTransformOriginX, kTransformOriginY);
         uiPanel.setFlowChildren(kChildrenFlow);
-        return utils::lvalue<decltype(uiPanel)>(uiPanel);
+        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
     }
 
     void createPanel(std::type_identity<PlayerPositionArrowPanel<HookContext>>, auto&& containerPanel) const noexcept
@@ -113,7 +113,7 @@ private:
         uiPanel.setAlign(kAlignment);
         uiPanel.setMargin(kMargin);
         uiPanel.setFlowChildren(kChildrenFlow);
-        return utils::lvalue<decltype(uiPanel)>(uiPanel);
+        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
     }
 
     void createActiveWeaponAmmoTextPanel(auto&& containerPanel) const

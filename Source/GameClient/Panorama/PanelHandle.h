@@ -2,7 +2,7 @@
 
 #include <CS2/Panorama/PanelHandle.h>
 #include <GameClient/Panorama/PanoramaUiEngine.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include <utility>
 
@@ -23,11 +23,11 @@ struct PanelHandle {
     [[nodiscard]] decltype(auto) getOrInit(F&& f) noexcept
     {
         if (auto&& panel = get())
-            return utils::lvalue<decltype(panel)>(panel);
+            return utils::valueOrRef<decltype(panel)>(panel);
 
         auto&& panel = std::forward<F>(f)();
         handle = panel.getHandle();
-        return utils::lvalue<decltype(panel)>(panel);
+        return utils::valueOrRef<decltype(panel)>(panel);
     }
 
     [[nodiscard]] bool panelExists() noexcept

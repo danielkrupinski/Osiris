@@ -538,7 +538,7 @@
     <ClInclude Include="Utils\IdentityMacro.h" />
     <ClInclude Include="Utils\InRange.h" />
     <ClInclude Include="Utils\LazyInitialized.h" />
-    <ClInclude Include="Utils\Lvalue.h" />
+    <ClInclude Include="Utils\ValueOrRef.h" />
     <ClInclude Include="Utils\ManuallyDestructible.h" />
     <ClInclude Include="Utils\MemorySection.h" />
     <ClInclude Include="Utils\Meta.h" />

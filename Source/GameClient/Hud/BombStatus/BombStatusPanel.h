@@ -64,7 +64,7 @@ private:
         return [this] () -> decltype(auto) {
             auto&& invisiblePanel = hookContext.panelFactory().createPanel(scoreAndTimeAndBombPanel()).uiPanel();
             invisiblePanel.setVisible(false);
-            return utils::lvalue<decltype(invisiblePanel)>(invisiblePanel);
+            return utils::valueOrRef<decltype(invisiblePanel)>(invisiblePanel);
         };
     }
     

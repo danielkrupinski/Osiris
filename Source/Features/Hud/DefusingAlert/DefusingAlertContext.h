@@ -6,7 +6,7 @@
 #include <GameClient/Panorama/ImagePanel.h>
 #include <GameClient/Panorama/PanoramaLabel.h>
 #include <GameClient/Panorama/PanoramaUiEngine.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "DefusingAlertPanel.h"
 #include "DefusingAlertPanelFactory.h"
@@ -25,7 +25,7 @@ public:
     [[nodiscard]] decltype(auto) defusingAlertContainerPanel() const noexcept
     {
         if (auto&& panel = uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle))
-            return utils::lvalue<decltype(panel)>(panel);
+            return utils::valueOrRef<decltype(panel)>(panel);
 
         updatePanelHandles();
         return uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle);

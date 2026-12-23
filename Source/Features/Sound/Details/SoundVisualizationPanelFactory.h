@@ -8,7 +8,7 @@
 #include <CS2/Panorama/StyleEnums.h>
 #include <GameClient/Panorama/PanelAlignmentParams.h>
 #include <GameClient/Panorama/PanelShadowParams.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "SoundVisualizationPanelProperties.h"
 
@@ -36,7 +36,7 @@ public:
         }
 
         applyStyleToImagePanel(panelFactory.createImagePanel(containerPanel), properties);
-        return utils::lvalue<decltype(containerPanel)>(containerPanel);
+        return utils::valueOrRef<decltype(containerPanel)>(containerPanel);
     }
 
 private:
