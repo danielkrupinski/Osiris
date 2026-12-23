@@ -21,7 +21,7 @@ public:
         panel.setWidth(kWidth);
         panel.setHeight(kHeight);
         panel.setVisible(false);
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
     decltype(auto) createBombsiteIconPanel(auto&& parentPanel) const noexcept
@@ -33,7 +33,7 @@ public:
         panel.setHeight(kHeight);
         panel.setAlign(kAlignment);
         panel.setMargin(kMargin);
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
     decltype(auto) createTimerTextPanel(auto&& parentPanel) const noexcept
@@ -47,7 +47,7 @@ public:
         panel.setColor(kColor);
         panel.setAlign(kAlignment);
         panel.setTextAlign(kTextAlign);
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
 private:

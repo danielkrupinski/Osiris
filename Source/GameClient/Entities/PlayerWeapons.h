@@ -40,7 +40,7 @@ public:
         for (int i = 0; i < weaponHandles->size; ++i) {
             auto&& weapon = hookContext.template make<BaseEntity>(static_cast<cs2::C_BaseEntity*>(hookContext.template make<EntitySystem>().getEntityFromHandle(weaponHandles->memory[i]))).template cast<WeaponType>();
             if (weapon)
-                return utils::valueOrRef<decltype(weapon)>(weapon);
+                return VALUE_OR_REF(weapon);
         }
         return hookContext.template make<WeaponType<HookContext>>(nullptr);
     }

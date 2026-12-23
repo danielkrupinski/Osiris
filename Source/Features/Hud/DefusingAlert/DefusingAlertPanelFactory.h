@@ -33,7 +33,7 @@ public:
         panel.setHeight(cs2::CUILength::pixels(35));
         panel.setPosition(cs2::CUILength::pixels(0), cs2::CUILength::pixels(100));
         panel.setMargin(PanelMarginParams{.marginLeft = cs2::CUILength::pixels(1), .marginRight = cs2::CUILength::pixels(1)});
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
     decltype(auto) createIconPanel(auto&& containerPanel) const
@@ -46,7 +46,7 @@ public:
         auto&& uiPanel = imagePanel.uiPanel();
         uiPanel.setAlign(kAlignment);
         uiPanel.setMargin(kMargin);
-        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
+        return VALUE_OR_REF(uiPanel);
     }
 
     decltype(auto) createTimerPanel(auto&& containerPanel) const
@@ -60,7 +60,7 @@ public:
         panel.setColor(kColor);
         panel.setAlign(kAlignment);
         panel.setTextAlign(kTextAlign);
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
 private:

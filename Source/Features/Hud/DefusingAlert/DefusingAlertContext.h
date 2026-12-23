@@ -25,7 +25,7 @@ public:
     [[nodiscard]] decltype(auto) defusingAlertContainerPanel() const noexcept
     {
         if (auto&& panel = uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle))
-            return utils::valueOrRef<decltype(panel)>(panel);
+            return VALUE_OR_REF(panel);
 
         updatePanelHandles();
         return uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle);

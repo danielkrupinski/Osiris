@@ -76,7 +76,7 @@ private:
             auto&& container = factory.createContainerPanel(hookContext.hud().scoreAndTimeAndBomb());
             factory.createBombsiteIconPanel(container);
             factory.createTimerTextPanel(container);
-            return utils::valueOrRef<decltype(container)>(container);
+            return VALUE_OR_REF(container);
         };
     }
 

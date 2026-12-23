@@ -82,7 +82,7 @@ private:
             panel.setAlign(PanelAlignmentParams{
                 .horizontalAlignment = cs2::k_EHorizontalAlignmentCenter,
                 .verticalAlignment = cs2::k_EVerticalAlignmentCenter});
-            return utils::valueOrRef<decltype(panel)>(panel);
+            return VALUE_OR_REF(panel);
         };
     }
 

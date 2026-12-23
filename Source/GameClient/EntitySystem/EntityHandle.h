@@ -17,14 +17,14 @@ public:
     {
         if (auto&& entity = hookContext.template make<EntitySystem>().getEntityFromHandle2(handle)) {
             onGet();
-            return utils::valueOrRef<decltype(entity)>(entity);
+            return VALUE_OR_REF(entity);
         }
 
         handle = init();
         auto&& entity = hookContext.template make<EntitySystem>().getEntityFromHandle2(handle);
         if (entity)
             onGet();
-        return utils::valueOrRef<decltype(entity)>(entity);
+        return VALUE_OR_REF(entity);
     }
 
 private:

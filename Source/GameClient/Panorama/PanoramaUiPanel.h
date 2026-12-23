@@ -90,13 +90,13 @@ public:
 
         for (auto&& childPanel : childPanels) {
             if (std::strcmp(childPanel.getId(), childId) == 0)
-                return utils::valueOrRef<decltype(childPanel)>(childPanel);
+                return VALUE_OR_REF(childPanel);
         }
 
         for (auto&& childPanel : childPanels) {
             if (!childPanel.hasOwnLayoutFile().valueOr(true)) {
                 if (auto&& foundPanel = childPanel.findChildInLayoutFile(childId))
-                    return utils::valueOrRef<decltype(foundPanel)>(foundPanel);
+                    return VALUE_OR_REF(foundPanel);
             }
         }
 

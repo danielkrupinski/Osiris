@@ -23,11 +23,11 @@ struct PanelHandle {
     [[nodiscard]] decltype(auto) getOrInit(F&& f) noexcept
     {
         if (auto&& panel = get())
-            return utils::valueOrRef<decltype(panel)>(panel);
+            return VALUE_OR_REF(panel);
 
         auto&& panel = std::forward<F>(f)();
         handle = panel.getHandle();
-        return utils::valueOrRef<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
     [[nodiscard]] bool panelExists() noexcept

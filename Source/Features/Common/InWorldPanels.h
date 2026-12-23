@@ -48,10 +48,10 @@ public:
     [[nodiscard]] decltype(auto) getNextSoundVisualizationPanel() const noexcept
     {
         if (auto&& existingPanel = getNextExistingPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]))
-            return utils::valueOrRef<decltype(existingPanel)>(existingPanel);
+            return VALUE_OR_REF(existingPanel);
         auto&& newPanel = createSoundVisualizationPanel<Type>(getOrCreateContainerPanel());
         registerNewPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]);
-        return utils::valueOrRef<decltype(newPanel)>(newPanel);
+        return VALUE_OR_REF(newPanel);
     }
 
     void hideUnusedPanels() const noexcept
@@ -104,7 +104,7 @@ private:
         auto&& factory = hookContext.template make<PlayerInfoInWorldPanelFactory>();
         auto&& containerPanel = factory.createContainerPanel(parent);
         createPanels(std::type_identity<PlayerInfoPanelTypes<HookContext>>{}, factory, containerPanel);
-        return utils::valueOrRef<decltype(containerPanel)>(containerPanel);
+        return VALUE_OR_REF(containerPanel);
     }
 
     template <typename... PanelTypes>
@@ -131,7 +131,7 @@ private:
                 activatePanel(panel);
                 nextPanelEntry.markPanelActive();
             }
-            return utils::valueOrRef<decltype(panel)>(panel);
+            return VALUE_OR_REF(panel);
         }
         return hookContext.template make<PanoramaUiPanel>(nullptr);
     }

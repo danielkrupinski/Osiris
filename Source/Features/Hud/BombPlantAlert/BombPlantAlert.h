@@ -121,7 +121,7 @@ private:
             state().bombsiteAIconPanelHandle = factory.createBombsiteIconPanel(container, cs2::kBombsiteAPlantingIconUrl).getHandle();
             state().bombsiteBIconPanelHandle = factory.createBombsiteIconPanel(container, cs2::kBombsiteBPlantingIconUrl).getHandle();
             state().timerPanelHandle = factory.createTimerPanel(container).getHandle();
-            return utils::valueOrRef<decltype(container)>(container);
+            return VALUE_OR_REF(container);
         };
     }
 

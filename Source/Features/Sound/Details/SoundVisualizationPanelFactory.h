@@ -36,7 +36,7 @@ public:
         }
 
         applyStyleToImagePanel(panelFactory.createImagePanel(containerPanel), properties);
-        return utils::valueOrRef<decltype(containerPanel)>(containerPanel);
+        return VALUE_OR_REF(containerPanel);
     }
 
 private:

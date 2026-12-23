@@ -38,7 +38,7 @@ public:
         uiPanel.setPosition(kPositionX, kPositionY);
         uiPanel.setTransformOrigin(kTransformOriginX, kTransformOriginY);
         uiPanel.setFlowChildren(kChildrenFlow);
-        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
+        return VALUE_OR_REF(uiPanel);
     }
 
     void createPanel(std::type_identity<PlayerPositionArrowPanel<HookContext>>, auto&& containerPanel) const noexcept
@@ -113,7 +113,7 @@ private:
         uiPanel.setAlign(kAlignment);
         uiPanel.setMargin(kMargin);
         uiPanel.setFlowChildren(kChildrenFlow);
-        return utils::valueOrRef<decltype(uiPanel)>(uiPanel);
+        return VALUE_OR_REF(uiPanel);
     }
 
     void createActiveWeaponAmmoTextPanel(auto&& containerPanel) const

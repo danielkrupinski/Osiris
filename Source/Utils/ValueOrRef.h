@@ -16,3 +16,5 @@ template <typename T>
 }
 
 }
+
+#define VALUE_OR_REF(variable) utils::valueOrRef<decltype(variable)>(variable)
