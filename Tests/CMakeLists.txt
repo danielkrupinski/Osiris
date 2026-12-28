@@ -5,10 +5,9 @@ if("unit" IN_LIST ENABLE_TESTS OR "functional" IN_LIST ENABLE_TESTS)
   include(FetchContent)
   FetchContent_Declare(
     googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG 063de7e9578f82b369302001269680b4b1553359 # v1.18.0
-    GIT_SHALLOW TRUE
-    PATCH_COMMAND git apply ${CMAKE_CURRENT_SOURCE_DIR}/gtest-cmake-4_5-fix.patch
+    URL https://github.com/google/googletest/releases/download/v1.18.0/googletest-1.18.0.tar.gz
+    URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
+    PATCH_COMMAND git --git-dir=. apply --ignore-whitespace ${CMAKE_CURRENT_SOURCE_DIR}/gtest-cmake-4_5-fix.patch
   )
   FetchContent_MakeAvailable(googletest)
 
