@@ -142,7 +142,6 @@
     <ClInclude Include="Features\Hud\BombTimer\BombTimerState.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlert.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertConfigVariables.h" />
-    <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertContext.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanel.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelFactory.h" />
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelParams.h" />

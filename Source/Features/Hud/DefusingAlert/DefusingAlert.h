@@ -3,48 +3,54 @@
 #include <utility>
 
 #include "DefusingAlertConfigVariables.h"
-#include "DefusingAlertContext.h"
+#include "DefusingAlertPanel.h"
+#include <HookContext/HookContextMacros.h>
 
-template <typename HookContext, typename Context = DefusingAlertContext<HookContext>>
+template <typename HookContext>
 class DefusingAlert {
 public:
-    template <typename... Args>
-    DefusingAlert(Args&&... args) noexcept
-        : context{std::forward<Args>(args)...}
-    {
-    }
+    HookContext& hookContext;
 
     void run() const noexcept
     {
-        if (!shouldRun())
+        if (!enabled())
             return;
 
         if (shouldShowDefuseAlert())
-            context.defusingAlertPanel().showAndUpdate();
+            defusingAlertPanel().showAndUpdate();
         else
-            context.defusingAlertPanel().hide();
+            defusingAlertPanel().hide();
     }
 
     void onDisable() const noexcept
     {
-        context.defusingAlertPanel().hide();
+        defusingAlertPanel().hide();
     }
 
     void onUnload() const noexcept
     {
-        context.uiEngine().deletePanelByHandle(context.state().defusingAlertContainerPanelHandle);
+        hookContext.template make<PanoramaUiEngine>().deletePanelByHandle(state().defusingAlertContainerPanelHandle);
     }
 
 private:
-    [[nodiscard]] bool shouldRun() const noexcept
+    [[nodiscard]] bool enabled() const noexcept
     {
-        return context.config().template getVariable<DefusingAlertEnabled>();
+        return GET_CONFIG_VAR(DefusingAlertEnabled);
     }
 
     [[nodiscard]] bool shouldShowDefuseAlert() const noexcept
     {
-        return context.hasC4BeingDefused();
+        const auto plantedC4{hookContext.plantedC4()};
+        return plantedC4 && plantedC4.isBeingDefused();
     }
 
-    Context context;
+    [[nodiscard]] auto defusingAlertPanel() const noexcept
+    {
+        return hookContext.template make<DefusingAlertPanel>();
+    }
+
+    [[nodiscard]] auto& state() const noexcept
+    {
+        return hookContext.featuresStates().hudFeaturesStates.defusingAlertState;
+    }
 };

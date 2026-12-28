@@ -1,5 +1,7 @@
 #pragma once
 
+#include <GameClient/Panorama/ImagePanel.h>
+#include <GameClient/Panorama/PanoramaUiEngine.h>
 #include <Utils/ValueOrRef.h>
 
 #include "DefusingAlertPanelParams.h"

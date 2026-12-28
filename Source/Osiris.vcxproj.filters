@@ -820,9 +820,6 @@
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanel.h">
       <Filter>Features\Hud\DefusingAlert</Filter>
     </ClInclude>
-    <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertContext.h">
-      <Filter>Features\Hud\DefusingAlert</Filter>
-    </ClInclude>
     <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertState.h">
       <Filter>Features\Hud\DefusingAlert</Filter>
     </ClInclude>
