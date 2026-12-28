@@ -78,7 +78,7 @@ public:
         createBlindedIconPanel(panel);
     }
 
-    void createPanel(std::type_identity<PlayerWeaponIconPanel<HookContext>>, cs2::CUIPanel* parentPanel) const noexcept
+    void createPanel(std::type_identity<PlayerWeaponIconPanel<HookContext>>, auto&& parentPanel) const noexcept
     {
         using namespace player_weapon_icon_panel_params;
 
@@ -91,7 +91,7 @@ public:
         createBombIconContainerPanel(containerPanel);
     }
 
-    void createPanel(std::type_identity<PlayerHealthPanel<HookContext>>, cs2::CUIPanel* containerPanel) const noexcept
+    void createPanel(std::type_identity<PlayerHealthPanel<HookContext>>, auto&& containerPanel) const noexcept
     {
         using namespace player_health_panel_params::container_panel_params;
 
@@ -152,17 +152,17 @@ private:
         uiPanel.setImageShadow(kShadowParams);
     }
 
-    void createHostagePickupPanel(cs2::CUIPanel* containerPanel) const noexcept
+    void createHostagePickupPanel(auto&& containerPanel) const noexcept
     {
         createHostageIconPanel(containerPanel, cs2::kColorYellow);
     }
 
-    void createHostageRescuePanel(cs2::CUIPanel* containerPanel) const noexcept
+    void createHostageRescuePanel(auto&& containerPanel) const noexcept
     {
         createHostageIconPanel(containerPanel, cs2::kColorLightGreen);
     }
 
-    void createHostageIconPanel(cs2::CUIPanel* containerPanel, cs2::Color color) const noexcept
+    void createHostageIconPanel(auto&& containerPanel, cs2::Color color) const noexcept
     {
         using namespace player_state_icons_panel_params::hostage_icon_panel_params;
 
@@ -174,7 +174,7 @@ private:
         uiPanel.setImageShadow(kShadowParams);
     }
 
-    void createBlindedIconPanel(cs2::CUIPanel* containerPanel) const noexcept
+    void createBlindedIconPanel(auto&& containerPanel) const noexcept
     {
         using namespace player_state_icons_panel_params::blinded_icon_panel_params;
 
@@ -186,7 +186,7 @@ private:
         uiPanel.setImageShadow(kShadowParams);
     }
 
-    void createBombIconContainerPanel(cs2::CUIPanel* parentPanel) const noexcept
+    void createBombIconContainerPanel(auto&& parentPanel) const noexcept
     {
         using namespace player_bomb_icon_panel_params::container_panel_params;
 
@@ -198,7 +198,7 @@ private:
         createBombIconPanel(containerPanel, kColorPlantingC4);
     }
 
-    void createBombIconPanel(cs2::CUIPanel* containerPanel, cs2::Color color) const noexcept
+    void createBombIconPanel(auto&& containerPanel, cs2::Color color) const noexcept
     {
         using namespace player_bomb_icon_panel_params::bomb_icon_panel_params;
 
@@ -207,7 +207,7 @@ private:
         imagePanel.uiPanel().setImageShadow(kShadowParams);
     }
 
-    void createHealthIconPanel(cs2::CUIPanel* containerPanel) const
+    void createHealthIconPanel(auto&& containerPanel) const
     {
         using namespace player_health_panel_params::health_icon_panel_params;
 
@@ -220,7 +220,7 @@ private:
         uiPanel.setImageShadow(kShadowParams);
     }
 
-    void createHealthTextPanel(cs2::CUIPanel* containerPanel) const
+    void createHealthTextPanel(auto&& containerPanel) const
     {
         using namespace player_health_panel_params::health_text_panel_params;
 
@@ -230,7 +230,7 @@ private:
         label.setTextShadow(kShadowParams);
     }
 
-    void createPlayerActiveWeaponIconPanel(cs2::CUIPanel* parentPanel) const noexcept
+    void createPlayerActiveWeaponIconPanel(auto&& parentPanel) const noexcept
     {
         using namespace active_weapon_icon_panel_params;
 
