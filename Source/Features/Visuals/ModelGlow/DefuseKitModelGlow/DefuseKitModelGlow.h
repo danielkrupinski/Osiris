@@ -29,10 +29,5 @@ public:
     }
 
 private:
-    [[nodiscard]] auto& state() const
-    {
-        return hookContext.featuresStates().visualFeaturesStates.modelGlowState;
-    }
-
     HookContext& hookContext;
 };

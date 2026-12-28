@@ -156,11 +156,6 @@ private:
         }
     }
 
-    [[nodiscard]] auto& modelGlowState() const noexcept
-    {
-        return hookContext.featuresStates().visualFeaturesStates.modelGlowState;
-    }
-
     [[nodiscard]] int colorIndexAnimationStep() const noexcept
     {
         using namespace player_model_glow_preview_params::player_color_animation_params;

@@ -34,10 +34,5 @@ public:
     }
 
 private:
-    [[nodiscard]] auto& state() const noexcept
-    {
-        return hookContext.featuresStates().visualFeaturesStates.modelGlowState;
-    }
-
     HookContext& hookContext;
 };
