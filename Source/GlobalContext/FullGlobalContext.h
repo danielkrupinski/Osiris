@@ -1,7 +1,6 @@
 #pragma once
 
 #include <Config/ConfigState.h>
-#include <CS2/Classes/CLoopModeGame.h>
 #include <GameClient/ConVars/ConVarsBase.h>
 #include <GameClient/FileNameSymbolTableState.h>
 #include <GameClient/Hud/HudState.h>

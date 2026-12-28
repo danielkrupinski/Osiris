@@ -35,7 +35,6 @@
     <ClInclude Include="CS2\Classes\CGameSceneNode.h" />
     <ClInclude Include="CS2\Classes\CGlowProperty.h" />
     <ClInclude Include="CS2\Classes\ClientModeCSNormal.h" />
-    <ClInclude Include="CS2\Classes\CLoopModeGame.h" />
     <ClInclude Include="CS2\Classes\Color.h" />
     <ClInclude Include="CS2\Classes\ConVar.h" />
     <ClInclude Include="CS2\Classes\ConVarTypes.h" />

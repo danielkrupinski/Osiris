@@ -264,9 +264,6 @@
     <ClInclude Include="CS2\Classes\ClientModeCSNormal.h">
       <Filter>CS2\Classes</Filter>
     </ClInclude>
-    <ClInclude Include="CS2\Classes\CLoopModeGame.h">
-      <Filter>CS2\Classes</Filter>
-    </ClInclude>
     <ClInclude Include="CS2\Classes\Color.h">
       <Filter>CS2\Classes</Filter>
     </ClInclude>
