@@ -54,7 +54,7 @@ private:
             return;
 
         auto&& factory = hookContext.template make<DefusingAlertPanelFactory>();
-        auto&& defusingAlertContainer = factory.createContainerPanel();
+        auto&& defusingAlertContainer = factory.createContainerPanel(hookContext.hud().scoreAndTimeAndBomb());
         factory.createIconPanel(defusingAlertContainer);
         auto&& defusingTimer = factory.createTimerPanel(defusingAlertContainer);
         state().defusingAlertContainerPanelHandle = defusingAlertContainer.getHandle();

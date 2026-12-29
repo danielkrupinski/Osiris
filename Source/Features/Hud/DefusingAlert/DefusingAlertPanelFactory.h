@@ -14,27 +14,28 @@ public:
     {
     }
 
-    decltype(auto) createContainerPanel() const
+    decltype(auto) createContainerPanel(auto&& parentPanel) const
     {
-        auto&& hudTeamCounter = hookContext.hud().hudTeamCounter();
-        if (hudTeamCounter) {
-            hookContext.template make<PanoramaUiEngine>().runScript(hudTeamCounter,
-                R"(
-(function() {
-  $.CreatePanel('Panel', $.GetContextPanel().FindChildInLayoutFile('ScoreAndTimeAndBomb'), 'DefusingAlertContainer', {
-    style: 'border-radius: 3px; world-blur: hudWorldBlur; background-image: url( "s2r://panorama/images/backgrounds/bluedots_large_png.vtex"); background-size: auto 390px; background-img-opacity: 0.04; background-color: #0000007f;'
-  });
-})();
-)");
-        }
-
-        auto&& panel = hudTeamCounter.findChildInLayoutFile("DefusingAlertContainer");
+        auto&& panel = hookContext.panelFactory().createPanel(parentPanel, "DefusingAlertContainer").uiPanel();
         panel.setVisible(false);
         panel.setFlowChildren(cs2::k_EFlowRight);
         panel.setWidth(cs2::CUILength::percent(100));
         panel.setHeight(cs2::CUILength::pixels(35));
         panel.setPosition(cs2::CUILength::pixels(0), cs2::CUILength::pixels(100));
         panel.setMargin(PanelMarginParams{.marginLeft = cs2::CUILength::pixels(1), .marginRight = cs2::CUILength::pixels(1)});
+        // todo: implement setting below style properties in C++
+        hookContext.template make<PanoramaUiEngine>().runScript(parentPanel,
+            R"(
+(function() {
+  var panel = $.GetContextPanel().FindChildInLayoutFile('DefusingAlertContainer');
+  panel.style.borderRadius = '3px';
+  panel.style.worldBlur = 'gaussian(2, 2, 2)';
+  panel.style.backgroundImage = 'url("s2r://panorama/images/backgrounds/bluedots_large_png.vtex")';
+  panel.style.backgroundSize = 'auto 390px';
+  panel.style.backgroundImgOpacity = '0.04';
+  panel.style.backgroundColor = '#0000007f';
+})();
+)");
         return VALUE_OR_REF(panel);
     }
 
