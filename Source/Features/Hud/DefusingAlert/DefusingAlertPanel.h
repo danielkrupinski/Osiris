@@ -20,17 +20,13 @@ public:
 
     void hide() const noexcept
     {
-        defusingAlertContainerPanel().hide();
+        uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle).hide();
     }
 
 private:
     [[nodiscard]] decltype(auto) defusingAlertContainerPanel() const noexcept
     {
-        if (auto&& panel = uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle))
-            return VALUE_OR_REF(panel);
-
-        updatePanelHandles();
-        return uiEngine().getPanelFromHandle(state().defusingAlertContainerPanelHandle);
+        return hookContext.template make<PanelHandle>(state().defusingAlertContainerPanelHandle).getOrInit(createPanel());
     }
 
     [[nodiscard]] auto defusingCountdownTextPanel() const noexcept
@@ -48,16 +44,15 @@ private:
         return hookContext.template make<PanoramaUiEngine>();
     }
 
-    void updatePanelHandles() const noexcept
+    [[nodiscard]] auto createPanel() const noexcept
     {
-        if (uiEngine().getPanelFromHandle(state().defusingTimerPanelHandle))
-            return;
-
-        auto&& factory = hookContext.template make<DefusingAlertPanelFactory>();
-        auto&& defusingAlertContainer = factory.createContainerPanel(hookContext.hud().scoreAndTimeAndBomb());
-        factory.createIconPanel(defusingAlertContainer);
-        auto&& defusingTimer = factory.createTimerPanel(defusingAlertContainer);
-        state().defusingAlertContainerPanelHandle = defusingAlertContainer.getHandle();
-        state().defusingTimerPanelHandle = defusingTimer.getHandle();
+        return [this]() -> decltype(auto) {
+            auto&& factory = hookContext.template make<DefusingAlertPanelFactory>();
+            auto&& container = factory.createContainerPanel(hookContext.hud().scoreAndTimeAndBomb());
+            state().defusingAlertContainerPanelHandle = container.getHandle();
+            factory.createIconPanel(container);
+            state().defusingTimerPanelHandle = factory.createTimerPanel(container).getHandle();
+            return VALUE_OR_REF(container);
+        };
     }
 };
