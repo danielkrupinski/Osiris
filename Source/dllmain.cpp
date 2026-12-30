@@ -15,7 +15,7 @@ constinit ManuallyDestructible<GlobalContext> GlobalContext::globalContext;
 
 #include <Windows.h>
 
-void operator delete(void*, std::size_t) noexcept
+void __cdecl operator delete(void*, std::size_t) noexcept
 {
     // for 'placement new' to work
 }
