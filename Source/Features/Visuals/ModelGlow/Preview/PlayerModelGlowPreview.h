@@ -55,19 +55,19 @@ public:
 
     void hookPreviewPlayersSceneObjectUpdaters() const noexcept
     {
-        hookContext.template make<ModelGlow>().updateInMainThread()(PlayerModelGlow{hookContext}, previewPlayerTT(), EntityTypeInfo{});
-        hookContext.template make<ModelGlow>().updateInMainThread()(PlayerModelGlow{hookContext}, previewPlayerCT(), EntityTypeInfo{});
+        hookContext.template make<ModelGlow>().updateInMainThread(PlayerModelGlow{hookContext}, previewPlayerTT(), EntityTypeInfo{});
+        hookContext.template make<ModelGlow>().updateInMainThread(PlayerModelGlow{hookContext}, previewPlayerCT(), EntityTypeInfo{});
     }
 
     void onUnload() const noexcept
     {
-        hookContext.template make<ModelGlow>().onUnload()(PlayerModelGlow{hookContext}, previewPlayerTT());
-        hookContext.template make<ModelGlow>().onUnload()(PlayerModelGlow{hookContext}, previewPlayerCT());
+        hookContext.template make<ModelGlow>().onUnload(PlayerModelGlow{hookContext}, previewPlayerTT());
+        hookContext.template make<ModelGlow>().onUnload(PlayerModelGlow{hookContext}, previewPlayerCT());
     }
 
     void applyPreviewPlayerModelGlow(auto&& previewPlayer) const noexcept
     {
-        hookContext.template make<ModelGlow>().updateInSceneObjectUpdater()(PlayerModelGlow{hookContext}, hookContext.template make<PlayerPawnForModelGlowPreview>(previewPlayer, previewPlayerTeamNumber(previewPlayer)), EntityTypeInfo{});
+        hookContext.template make<ModelGlow>().updateInSceneObjectUpdater(PlayerModelGlow{hookContext}, hookContext.template make<PlayerPawnForModelGlowPreview>(previewPlayer, previewPlayerTeamNumber(previewPlayer)), EntityTypeInfo{});
     }
 
 private:

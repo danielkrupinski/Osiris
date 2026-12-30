@@ -50,7 +50,7 @@ protected:
 
 TEST_P(ModelGlowInactiveTest, DefuseKitUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDefuseKits>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         DefuseKitModelGlow{mockHookContext},
         mockBaseEntity,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
@@ -59,7 +59,7 @@ TEST_P(ModelGlowInactiveTest, DefuseKitUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, DroppedBombUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDroppedBomb>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         DroppedBombModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
@@ -68,7 +68,7 @@ TEST_P(ModelGlowInactiveTest, DroppedBombUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, GrenadeProjectileUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowGrenadeProjectiles>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         GrenadeProjectileModelGlow{mockHookContext},
         mockBaseEntity,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_SmokeGrenadeProjectile>()});
@@ -77,7 +77,7 @@ TEST_P(ModelGlowInactiveTest, GrenadeProjectileUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, PlayerUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowPlayers>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         PlayerModelGlow{mockHookContext},
         mockPlayerPawn,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
@@ -86,7 +86,7 @@ TEST_P(ModelGlowInactiveTest, PlayerUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, TickingBombUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowTickingBomb>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         TickingBombModelGlow{mockHookContext},
         mockPlantedC4,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
@@ -95,7 +95,7 @@ TEST_P(ModelGlowInactiveTest, TickingBombUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, WeaponUpdateInMainThread) {
     mockConfig.expectGetVariable<model_glow_vars::GlowWeapons>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         WeaponModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
@@ -104,7 +104,7 @@ TEST_P(ModelGlowInactiveTest, WeaponUpdateInMainThread) {
 TEST_P(ModelGlowInactiveTest, DroppedBombUpdateInSceneObjectUpdater) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDroppedBomb>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         DroppedBombModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
@@ -113,7 +113,7 @@ TEST_P(ModelGlowInactiveTest, DroppedBombUpdateInSceneObjectUpdater) {
 TEST_P(ModelGlowInactiveTest, PlayerUpdateInSceneObjectUpdater) {
     mockConfig.expectGetVariable<model_glow_vars::GlowPlayers>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         PlayerModelGlow{mockHookContext},
         mockPlayerPawn,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
@@ -122,7 +122,7 @@ TEST_P(ModelGlowInactiveTest, PlayerUpdateInSceneObjectUpdater) {
 TEST_P(ModelGlowInactiveTest, WeaponUpdateInSceneObjectUpdater) {
     mockConfig.expectGetVariable<model_glow_vars::GlowWeapons>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         WeaponModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
@@ -130,37 +130,37 @@ TEST_P(ModelGlowInactiveTest, WeaponUpdateInSceneObjectUpdater) {
 
 TEST_P(ModelGlowInactiveTest, DefuseKitOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDefuseKits>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(DefuseKitModelGlow{mockHookContext}, mockBaseEntity);
+    modelGlow.onUnload(DefuseKitModelGlow{mockHookContext}, mockBaseEntity);
 }
 
 TEST_P(ModelGlowInactiveTest, DroppedBombOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDroppedBomb>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
 }
 
 TEST_P(ModelGlowInactiveTest, GrenadeProjectileOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowGrenadeProjectiles>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(GrenadeProjectileModelGlow{mockHookContext}, mockBaseEntity);
+    modelGlow.onUnload(GrenadeProjectileModelGlow{mockHookContext}, mockBaseEntity);
 }
 
 TEST_P(ModelGlowInactiveTest, PlayerOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowPlayers>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
+    modelGlow.onUnload(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
 }
 
 TEST_P(ModelGlowInactiveTest, TickingBombOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowTickingBomb>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(TickingBombModelGlow{mockHookContext}, mockPlantedC4);
+    modelGlow.onUnload(TickingBombModelGlow{mockHookContext}, mockPlantedC4);
 }
 
 TEST_P(ModelGlowInactiveTest, WeaponOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowWeapons>()
         .WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    modelGlow.onUnload()(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
 }
 
 INSTANTIATE_TEST_SUITE_P(MasterSwitchOff, ModelGlowInactiveTest, testing::ValuesIn(
@@ -194,7 +194,7 @@ TEST_F(ModelGlowActiveTest, DefuseKitUpdateInMainThread) {
         .WillRepeatedly(testing::Return(true));
     mockConfig.expectGetVariable<model_glow_vars::DefuseKitHue>(model_glow_vars::DefuseKitHue::ValueType{color::HueInteger{123}});
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{0, 255, 12}));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         DefuseKitModelGlow{mockHookContext},
         mockBaseEntity,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
@@ -209,7 +209,7 @@ TEST_F(ModelGlowActiveTest, DroppedBombUpdateInMainThread) {
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillRepeatedly(testing::Return(dummySceneObjectUpdater));
     EXPECT_CALL(mockBaseWeapon, setSceneObjectUpdater(&Weapon_sceneObjectUpdater));
 
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         DroppedBombModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
@@ -221,7 +221,7 @@ TEST_F(ModelGlowActiveTest, GrenadeProjectileUpdateInMainThread) {
         .WillRepeatedly(testing::Return(true));
     mockConfig.expectGetVariable<model_glow_vars::SmokeGrenadeHue>(model_glow_vars::SmokeGrenadeHue::ValueType{color::HueInteger{133}});
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{0, 255, 55}));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         GrenadeProjectileModelGlow{mockHookContext},
         mockBaseEntity,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_SmokeGrenadeProjectile>()});
@@ -240,7 +240,7 @@ TEST_F(ModelGlowActiveTest, PlayerUpdateInMainThread) {
     EXPECT_CALL(mockPlayerPawn, getSceneObjectUpdater()).WillRepeatedly(testing::Return(dummySceneObjectUpdater));
     EXPECT_CALL(mockPlayerPawn, setSceneObjectUpdater(&PlayerPawn_sceneObjectUpdater));
 
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         PlayerModelGlow{mockHookContext},
         mockPlayerPawn,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
@@ -254,7 +254,7 @@ TEST_F(ModelGlowActiveTest, TickingBombUpdateInMainThread) {
     EXPECT_CALL(mockPlantedC4, isTicking()).WillOnce(testing::Return(true));
     EXPECT_CALL(mockPlantedC4, baseEntity()).WillOnce(testing::ReturnRef(mockBaseEntity));
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{63, 0, 255}));
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         TickingBombModelGlow{mockHookContext},
         mockPlantedC4,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
@@ -269,7 +269,7 @@ TEST_F(ModelGlowActiveTest, WeaponUpdateInMainThread) {
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillRepeatedly(testing::Return(dummySceneObjectUpdater));
     EXPECT_CALL(mockBaseWeapon, setSceneObjectUpdater(&Weapon_sceneObjectUpdater));
 
-    modelGlow.updateInMainThread()(
+    modelGlow.updateInMainThread(
         WeaponModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_WeaponAWP>()});
@@ -284,7 +284,7 @@ TEST_F(ModelGlowActiveTest, DroppedBombUpdateInSceneObjectUpdater) {
     EXPECT_CALL(mockBaseEntity, hasOwner()).WillOnce(testing::Return(false));
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{203, 255, 0}));
 
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         DroppedBombModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
@@ -305,7 +305,7 @@ TEST_F(ModelGlowActiveTest, PlayerUpdateInSceneObjectUpdater) {
     EXPECT_CALL(mockPlayerPawn, baseEntity()).WillOnce(testing::ReturnRef(mockBaseEntity));
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{255, 0, 165}));
 
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         PlayerModelGlow{mockHookContext},
         mockPlayerPawn,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
@@ -326,7 +326,7 @@ TEST_F(ModelGlowActiveTest, ImmunePlayerUpdateInSceneObjectUpdater) {
     EXPECT_CALL(mockPlayerPawn, baseEntity()).WillOnce(testing::ReturnRef(mockBaseEntity));
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{255, 127, 210}));
 
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         PlayerModelGlow{mockHookContext},
         mockPlayerPawn,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
@@ -340,7 +340,7 @@ TEST_F(ModelGlowActiveTest, WeaponUpdateInSceneObjectUpdater) {
     EXPECT_CALL(mockBaseEntity, hasOwner()).WillOnce(testing::Return(false));
     EXPECT_CALL(mockBaseEntity, applySpawnProtectionEffectRecursively(cs2::Color{255, 182, 0}));
 
-    modelGlow.updateInSceneObjectUpdater()(
+    modelGlow.updateInSceneObjectUpdater(
         WeaponModelGlow{mockHookContext},
         mockBaseWeapon,
         EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_MolotovGrenade>()});
@@ -349,7 +349,7 @@ TEST_F(ModelGlowActiveTest, WeaponUpdateInSceneObjectUpdater) {
 TEST_F(ModelGlowActiveTest, DefuseKitUpdateOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowDefuseKits>(true);
     EXPECT_CALL(mockBaseEntity, removeSpawnProtectionEffectRecursively());
-    modelGlow.onUnload()(DefuseKitModelGlow{mockHookContext}, mockBaseEntity);
+    modelGlow.onUnload(DefuseKitModelGlow{mockHookContext}, mockBaseEntity);
 }
 
 TEST_F(ModelGlowActiveTest, HookedDroppedBombOnUnload) {
@@ -359,7 +359,7 @@ TEST_F(ModelGlowActiveTest, HookedDroppedBombOnUnload) {
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillOnce(testing::Return(&Weapon_sceneObjectUpdater));
     EXPECT_CALL(mockBaseWeapon, setSceneObjectUpdater(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
 }
 
 TEST_F(ModelGlowActiveTest, NotHookedDroppedBombOnUnload) {
@@ -368,13 +368,13 @@ TEST_F(ModelGlowActiveTest, NotHookedDroppedBombOnUnload) {
     const auto dummySceneObjectUpdater = reinterpret_cast<std::uint64_t(*)(cs2::C_CSWeaponBase*, void*, bool)>(0x123123);
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillOnce(testing::Return(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(DroppedBombModelGlow{mockHookContext}, mockBaseWeapon);
 }
 
 TEST_F(ModelGlowActiveTest, GrenadeProjectileOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowGrenadeProjectiles>(true);
     EXPECT_CALL(mockBaseEntity, removeSpawnProtectionEffectRecursively());
-    modelGlow.onUnload()(GrenadeProjectileModelGlow{mockHookContext}, mockBaseEntity);
+    modelGlow.onUnload(GrenadeProjectileModelGlow{mockHookContext}, mockBaseEntity);
 }
 
 TEST_F(ModelGlowActiveTest, HookedPlayerOnUnload) {
@@ -384,7 +384,7 @@ TEST_F(ModelGlowActiveTest, HookedPlayerOnUnload) {
     EXPECT_CALL(mockPlayerPawn, getSceneObjectUpdater()).WillOnce(testing::Return(&PlayerPawn_sceneObjectUpdater));
     EXPECT_CALL(mockPlayerPawn, setSceneObjectUpdater(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
+    modelGlow.onUnload(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
 }
 
 TEST_F(ModelGlowActiveTest, NotHookedPlayerOnUnload) {
@@ -393,14 +393,14 @@ TEST_F(ModelGlowActiveTest, NotHookedPlayerOnUnload) {
     const auto dummySceneObjectUpdater = reinterpret_cast<std::uint64_t(*)(cs2::C_CSPlayerPawn*, void*, bool)>(0xbadc0de);
     EXPECT_CALL(mockPlayerPawn, getSceneObjectUpdater()).WillOnce(testing::Return(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
+    modelGlow.onUnload(PlayerModelGlow{mockHookContext}, mockPlayerPawn);
 }
 
 TEST_F(ModelGlowActiveTest, TickingBombOnUnload) {
     mockConfig.expectGetVariable<model_glow_vars::GlowTickingBomb>(true);
     EXPECT_CALL(mockPlantedC4, baseEntity()).WillOnce(testing::ReturnRef(mockBaseEntity));
     EXPECT_CALL(mockBaseEntity, removeSpawnProtectionEffectRecursively());
-    modelGlow.onUnload()(TickingBombModelGlow{mockHookContext}, mockPlantedC4);
+    modelGlow.onUnload(TickingBombModelGlow{mockHookContext}, mockPlantedC4);
 }
 
 TEST_F(ModelGlowActiveTest, HookedWeaponOnUnload) {
@@ -410,7 +410,7 @@ TEST_F(ModelGlowActiveTest, HookedWeaponOnUnload) {
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillOnce(testing::Return(&Weapon_sceneObjectUpdater));
     EXPECT_CALL(mockBaseWeapon, setSceneObjectUpdater(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
 }
 
 TEST_F(ModelGlowActiveTest, NotHookedWeaponOnUnload) {
@@ -419,6 +419,6 @@ TEST_F(ModelGlowActiveTest, NotHookedWeaponOnUnload) {
     const auto dummySceneObjectUpdater = reinterpret_cast<std::uint64_t(*)(cs2::C_CSWeaponBase*, void*, bool)>(0x567890abcdef);
     EXPECT_CALL(mockBaseWeapon, getSceneObjectUpdater()).WillOnce(testing::Return(dummySceneObjectUpdater));
 
-    modelGlow.onUnload()(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
+    modelGlow.onUnload(WeaponModelGlow{mockHookContext}, mockBaseWeapon);
 }
 

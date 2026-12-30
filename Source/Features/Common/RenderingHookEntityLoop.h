@@ -61,7 +61,7 @@ private:
     template <template <typename> typename Glow, typename... Args>
     void updateModelGlow(Args&&... args) const
     {
-        hookContext.template make<ModelGlow>().updateInMainThread()(Glow{hookContext}, std::forward<Args>(args)...);
+        hookContext.template make<ModelGlow>().updateInMainThread(Glow{hookContext}, std::forward<Args>(args)...);
     }
 
     template <template <typename> typename Glow, typename... Args>

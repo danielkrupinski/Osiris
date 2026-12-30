@@ -49,17 +49,17 @@ int SDLHook_PeepEvents(void* events, int numevents, int action, unsigned minType
         auto&& baseEntity = hookContext.template make<BaseEntity>(static_cast<cs2::C_BaseEntity*>(entityIdentity.entity));
         const auto entityTypeInfo = baseEntity.classify();
         if (entityTypeInfo.template is<cs2::C_CSPlayerPawn>())
-            hookContext.template make<ModelGlow>().onUnload()(PlayerModelGlow{hookContext}, baseEntity.template as<PlayerPawn>());
+            hookContext.template make<ModelGlow>().onUnload(PlayerModelGlow{hookContext}, baseEntity.template as<PlayerPawn>());
         else if (entityTypeInfo.template is<cs2::C_C4>())
-            hookContext.template make<ModelGlow>().onUnload()(DroppedBombModelGlow{hookContext}, baseEntity.template as<BaseWeapon>());
+            hookContext.template make<ModelGlow>().onUnload(DroppedBombModelGlow{hookContext}, baseEntity.template as<BaseWeapon>());
         else if (entityTypeInfo.template is<cs2::CBaseAnimGraph>())
-            hookContext.template make<ModelGlow>().onUnload()(DefuseKitModelGlow{hookContext}, baseEntity);
+            hookContext.template make<ModelGlow>().onUnload(DefuseKitModelGlow{hookContext}, baseEntity);
         else if (entityTypeInfo.template is<cs2::CPlantedC4>())
-            hookContext.template make<ModelGlow>().onUnload()(TickingBombModelGlow{hookContext}, baseEntity.template as<PlantedC4>());
+            hookContext.template make<ModelGlow>().onUnload(TickingBombModelGlow{hookContext}, baseEntity.template as<PlantedC4>());
         else if (entityTypeInfo.isGrenadeProjectile())
-            hookContext.template make<ModelGlow>().onUnload()(GrenadeProjectileModelGlow{hookContext}, baseEntity);
+            hookContext.template make<ModelGlow>().onUnload(GrenadeProjectileModelGlow{hookContext}, baseEntity);
         else if (entityTypeInfo.isWeapon())
-            hookContext.template make<ModelGlow>().onUnload()(WeaponModelGlow{hookContext}, baseEntity.template as<BaseWeapon>());
+            hookContext.template make<ModelGlow>().onUnload(WeaponModelGlow{hookContext}, baseEntity.template as<BaseWeapon>());
     });
 }
 
@@ -99,7 +99,7 @@ LINUX_ONLY([[gnu::aligned(8)]]) std::uint64_t PlayerPawn_sceneObjectUpdater(cs2:
 
     auto&& playerPawn_ = hookContext.make<PlayerPawn>(playerPawn);
     if (auto&& previewPlayer = playerPawn_.template cast<PreviewPlayer>(); !previewPlayer)
-        hookContext.make<ModelGlow>().updateInSceneObjectUpdater()(PlayerModelGlow{hookContext}, playerPawn_, EntityTypeInfo{});
+        hookContext.make<ModelGlow>().updateInSceneObjectUpdater(PlayerModelGlow{hookContext}, playerPawn_, EntityTypeInfo{});
     else
         hookContext.make<PlayerModelGlowPreview>().applyPreviewPlayerModelGlow(previewPlayer);
 
@@ -111,9 +111,9 @@ LINUX_ONLY([[gnu::aligned(8)]]) std::uint64_t Weapon_sceneObjectUpdater(cs2::C_C
     HookContext<GlobalContext> hookContext;
     const auto originalReturnValue = hookContext.featuresStates().visualFeaturesStates.modelGlowState.originalWeaponSceneObjectUpdater(weapon, unknown, unknownBool);
     if (auto&& c4 = hookContext.make<BaseWeapon>(weapon).template cast<C4>())
-        hookContext.make<ModelGlow>().updateInSceneObjectUpdater()(DroppedBombModelGlow{hookContext}, c4.baseWeapon(), EntityTypeInfo{});
+        hookContext.make<ModelGlow>().updateInSceneObjectUpdater(DroppedBombModelGlow{hookContext}, c4.baseWeapon(), EntityTypeInfo{});
     else
-        hookContext.make<ModelGlow>().updateInSceneObjectUpdater()(WeaponModelGlow{hookContext}, hookContext.make<BaseWeapon>(weapon), hookContext.make<BaseWeapon>(weapon).baseEntity().classify());
+        hookContext.make<ModelGlow>().updateInSceneObjectUpdater(WeaponModelGlow{hookContext}, hookContext.make<BaseWeapon>(weapon), hookContext.make<BaseWeapon>(weapon).baseEntity().classify());
     return originalReturnValue;
 }
 

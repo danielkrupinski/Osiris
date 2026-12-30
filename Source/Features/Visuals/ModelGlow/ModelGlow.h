@@ -23,37 +23,31 @@ class ModelGlow {
 public:
     HookContext& hookContext;
 
-    [[nodiscard]] auto updateInMainThread() const noexcept
+    void updateInMainThread(auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) const
     {
-        return [this](auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) {
-            if (isModelGlowDeactivated() || isModelGlowDeactivated(glow))
-                return;
+        if (isModelGlowDeactivated() || isModelGlowDeactivated(glow))
+            return;
 
-            if (modelGlowEnabled() && glow.enabled() && shouldApplyGlow(glow, entity))
-                applyGlowInMainThread(glow, entityTypeInfo, entity);
-            else
-                removeGlowInMainThread(glow, entity);
-        };
+        if (modelGlowEnabled() && glow.enabled() && shouldApplyGlow(glow, entity))
+            applyGlowInMainThread(glow, entityTypeInfo, entity);
+        else
+            removeGlowInMainThread(glow, entity);
     }
 
-    [[nodiscard]] auto updateInSceneObjectUpdater() const noexcept
+    void updateInSceneObjectUpdater(auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) const
     {
-        return [this](auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) {
-            static_assert(isUsingSceneObjectUpdaterHook<decltype(glow)>());
-            if (modelGlowEnabled() && glow.enabled() && shouldApplyGlow(glow, entity))
-                entity.baseEntity().applySpawnProtectionEffectRecursively(getGlowHue(glow, entity, entityTypeInfo));
-        };
+        static_assert(isUsingSceneObjectUpdaterHook<decltype(glow)>());
+        if (modelGlowEnabled() && glow.enabled() && shouldApplyGlow(glow, entity))
+            entity.baseEntity().applySpawnProtectionEffectRecursively(getGlowHue(glow, entity, entityTypeInfo));
     }
 
-    [[nodiscard]] auto onUnload() const noexcept
+    void onUnload(auto&& glow, auto&& entity) const
     {
-        return [this](auto&& glow, auto&& entity) {
-            assert(!state().deactivationFlags.has(ModelGlowDeactivationFlags::ModelGlowDeactivating) && "Should be already deactivated");
-            assert(!state().deactivationFlags.has(glow.deactivationFlag()) && "Should be already deactivated");
+        assert(!state().deactivationFlags.has(ModelGlowDeactivationFlags::ModelGlowDeactivating) && "Should be already deactivated");
+        assert(!state().deactivationFlags.has(glow.deactivationFlag()) && "Should be already deactivated");
 
-            if (modelGlowEnabled() && glow.enabled())
-                removeGlowInMainThread(glow, entity);
-        };
+        if (modelGlowEnabled() && glow.enabled())
+            removeGlowInMainThread(glow, entity);
     }
 
     void postUpdateInMainThread() const
