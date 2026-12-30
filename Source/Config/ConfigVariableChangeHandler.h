@@ -21,10 +21,7 @@
 template <typename HookContext>
 class ConfigVariableChangeHandler {
 public:
-    explicit ConfigVariableChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     #define ON_CHANGE(ConfigVariable) \
     void onConfigVariableValueChanged(ConfigVariable::ValueType newValue, std::type_identity<ConfigVariable>) const noexcept
@@ -210,6 +207,4 @@ private:
     {
         return hookContext.featuresStates().visualFeaturesStates.modelGlowState.deactivationFlags;
     }
-
-    HookContext& hookContext;
 };

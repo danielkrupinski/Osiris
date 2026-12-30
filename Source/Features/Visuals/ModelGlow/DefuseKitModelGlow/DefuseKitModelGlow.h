@@ -8,10 +8,7 @@
 template <typename HookContext>
 class DefuseKitModelGlow {
 public:
-    explicit DefuseKitModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -27,7 +24,4 @@ public:
     {
         return GET_CONFIG_VAR(model_glow_vars::DefuseKitHue);
     }
-
-private:
-    HookContext& hookContext;
 };

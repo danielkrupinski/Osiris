@@ -11,10 +11,7 @@
 template <typename HookContext>
 class PlayerInfoInWorld {
 public:
-    PlayerInfoInWorld(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void drawPlayerInformation(auto&& playerPawn) noexcept
     {
@@ -48,6 +45,4 @@ private:
             && playerPawn.isTTorCT()
             && (!GET_CONFIG_VAR(player_info_vars::OnlyEnemies) || playerPawn.isEnemy().value_or(true));
     }
-
-    HookContext& hookContext;
 };

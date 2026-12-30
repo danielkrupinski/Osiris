@@ -23,10 +23,7 @@
 template <typename HookContext>
 class PlayerInfoInWorldPanelFactory {
 public:
-    PlayerInfoInWorldPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) createContainerPanel(auto&& parentPanel) const noexcept
     {
@@ -238,6 +235,4 @@ private:
         panel.setAlign(kAlignment);
         panel.setImageShadow(kShadowParams);
     }
-
-    HookContext& hookContext;
 };

@@ -6,10 +6,7 @@
 
 template <typename HookContext>
 struct PlayerOutlineGlowDropdownSelectionChangeHandler {
-    explicit PlayerOutlineGlowDropdownSelectionChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void onSelectionChanged(int selectedIndex)
     {
@@ -27,7 +24,4 @@ struct PlayerOutlineGlowDropdownSelectionChangeHandler {
         if (glowOnlyEnemies.has_value())
             SET_CONFIG_VAR(outline_glow_vars::GlowOnlyEnemies, *glowOnlyEnemies);
     }
-
-private:
-    HookContext& hookContext;
 };

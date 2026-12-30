@@ -8,10 +8,7 @@
 template <typename HookContext>
 class ConfigSchema {
 public:
-    explicit ConfigSchema(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) performConversion(auto&& configConversion)
     {
@@ -254,6 +251,4 @@ private:
             };
         }
     }
-
-    HookContext& hookContext;
 };

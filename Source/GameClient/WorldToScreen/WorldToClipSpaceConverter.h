@@ -6,10 +6,7 @@
 
 template <typename HookContext>
 struct WorldToClipSpaceConverter {
-    explicit WorldToClipSpaceConverter(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] ClipSpaceCoordinates toClipSpace(const cs2::Vector& worldPosition) const noexcept
     {
@@ -30,6 +27,4 @@ private:
     {
         return hookContext.patternSearchResults().template get<WorldToProjectionMatrixPointer>();
     }
-
-    HookContext& hookContext;
 };

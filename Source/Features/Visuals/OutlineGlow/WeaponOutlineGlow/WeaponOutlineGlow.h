@@ -11,10 +11,7 @@
 template <typename HookContext>
 class WeaponOutlineGlow {
 public:
-    explicit WeaponOutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -42,7 +39,4 @@ public:
     {
         return outline_glow_params::kWeaponGlowRange;
     }
-
-private:
-    HookContext& hookContext;
 };

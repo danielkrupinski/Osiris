@@ -8,10 +8,7 @@
 template <typename HookContext>
 class MemAlloc {
 public:
-    explicit MemAlloc(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
     
     [[nodiscard]] [[NOINLINE]] void* allocate(std::size_t size) const noexcept
     {
@@ -29,6 +26,4 @@ private:
     {
         return hookContext.memAllocState();
     }
-
-    HookContext& hookContext;
 };

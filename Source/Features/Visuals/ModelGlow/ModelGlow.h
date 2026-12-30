@@ -21,10 +21,7 @@
 template <typename HookContext>
 class ModelGlow {
 public:
-    ModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] auto updateInMainThread() const noexcept
     {
@@ -171,6 +168,4 @@ private:
     {
         return GET_CONFIG_VAR(model_glow_vars::Enabled);
     }
-
-    HookContext& hookContext;
 };

@@ -7,10 +7,7 @@
 template <typename HookContext>
 class BombTimerPanelFactory {
 public:
-    explicit BombTimerPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     decltype(auto) createContainerPanel(auto&& parentPanel) const noexcept
     {
@@ -49,7 +46,4 @@ public:
         panel.setTextAlign(kTextAlign);
         return VALUE_OR_REF(panel);
     }
-
-private:
-    HookContext& hookContext;
 };

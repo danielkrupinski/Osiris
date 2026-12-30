@@ -9,10 +9,7 @@
 template <typename HookContext>
 class DroppedBombOutlineGlow {
 public:
-    explicit DroppedBombOutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -28,7 +25,4 @@ public:
     {
         return GET_CONFIG_VAR(outline_glow_vars::DroppedBombHue);
     }
-
-private:
-    HookContext& hookContext;
 };

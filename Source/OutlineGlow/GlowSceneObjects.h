@@ -13,10 +13,7 @@
 template <typename HookContext>
 class GlowSceneObjects {
 public:
-    explicit GlowSceneObjects(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) getGlowSceneObject(cs2::CSceneObject* sceneObject) const noexcept
     {
@@ -130,6 +127,4 @@ private:
         if (glowSceneObject.isValidGlowSceneObject().valueOr(true))
             hookContext.template make<SceneSystem>().deleteSceneObject(glowSceneObject.baseSceneObject());
     }
-
-    HookContext& hookContext;
 };

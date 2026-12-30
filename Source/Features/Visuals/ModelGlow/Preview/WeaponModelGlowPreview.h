@@ -8,10 +8,7 @@
 template <typename HookContext>
 class WeaponModelGlowPreview {
 public:
-    explicit WeaponModelGlowPreview(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void updateSceneObjectUpdaterHooks() const noexcept
     {
@@ -77,6 +74,4 @@ private:
     {
         return hookContext.weaponModelGlowPreviewState();
     }
-
-    HookContext& hookContext;
 };

@@ -8,10 +8,7 @@
 template <typename HookContext>
 class ViewmodelMod {
 public:
-    explicit ViewmodelMod(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool fovModificationActive() const
     {
@@ -28,7 +25,4 @@ public:
     {
         return GET_CONFIG_VAR(viewmodel_mod_vars::Fov);
     }
-
-private:
-    HookContext& hookContext;
 };

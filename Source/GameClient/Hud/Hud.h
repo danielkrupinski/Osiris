@@ -7,10 +7,7 @@
 template <typename HookContext>
 class Hud {
 public:
-    explicit Hud(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) deathNotices() noexcept
     {
@@ -126,6 +123,4 @@ private:
     {
         hookContext.bombStatusPanelState().resetVisibility();
     }
-
-    HookContext& hookContext;
 };

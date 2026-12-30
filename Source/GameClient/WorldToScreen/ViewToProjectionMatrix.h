@@ -7,10 +7,7 @@
 template <typename HookContext>
 class ViewToProjectionMatrix {
 public:
-    explicit ViewToProjectionMatrix(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] float getFovScale() const noexcept
     {
@@ -31,6 +28,4 @@ private:
     {
         return hookContext.patternSearchResults().template get<ViewToProjectionMatrixPointer>();
     }
-
-    HookContext& hookContext;
 };

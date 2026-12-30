@@ -23,10 +23,7 @@
 template <typename HookContext>
 class OutlineGlow {
 public:
-    explicit OutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] auto applyGlow() const noexcept
     {
@@ -99,6 +96,4 @@ private:
         else
             return 0;
     }
-
-    HookContext& hookContext;
 };

@@ -11,10 +11,7 @@
 template <typename HookContext>
 class BombStatusPanelManager {
 public:
-    explicit BombStatusPanelManager(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void run() const
     {
@@ -48,6 +45,4 @@ private:
     {
         return hookContext.template make<BombTimer>();
     }
-
-    HookContext& hookContext;
 };

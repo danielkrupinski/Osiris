@@ -8,10 +8,7 @@
 template <typename HookContext>
 class TickingBombModelGlow {
 public:
-    explicit TickingBombModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -32,7 +29,4 @@ public:
     {
         return GET_CONFIG_VAR(model_glow_vars::TickingBombHue);
     }
-
-private:
-    HookContext& hookContext;
 };

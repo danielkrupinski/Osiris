@@ -21,10 +21,7 @@
 template <typename HookContext>
 class InWorldPanels {
 public:
-    explicit InWorldPanels(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void updateState() const noexcept
     {
@@ -184,7 +181,4 @@ private:
             return panel;
         };
     }
-
-private:
-    HookContext& hookContext;
 };

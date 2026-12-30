@@ -8,10 +8,7 @@
 template <typename HookContext>
 class CombatTab {
 public:
-    explicit CombatTab(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void init(auto&& guiPanel) const
     {
@@ -35,6 +32,4 @@ private:
     {
         mainMenu.findChildInLayoutFile(dropDownId).clientPanel().template as<PanoramaDropDown>().setSelectedIndex(selectedIndex);
     }
-
-    HookContext& hookContext;
 };

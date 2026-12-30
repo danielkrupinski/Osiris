@@ -6,10 +6,7 @@
 template <typename HookContext>
 class HudTab {
 public:
-    explicit HudTab(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void init(auto&& guiPanel) const
     {
@@ -41,6 +38,4 @@ private:
         auto&& dropDown = guiPanel.findChildInLayoutFile(panelId).clientPanel().template as<PanoramaDropDown>();
         dropDown.registerSelectionChangedHandler(&GuiEntryPoints<HookContext>::template dropDownSelectionChanged<Handler>);
     }
-
-    HookContext& hookContext;
 };

@@ -7,10 +7,7 @@
 template <typename HookContext>
 class BombPlantAlertPanelFactory {
 public:
-    explicit BombPlantAlertPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     decltype(auto) createContainerPanel(auto&& parentPanel) const
     {
@@ -62,7 +59,4 @@ public:
         panel.setTextAlign(kTextAlign);
         return VALUE_OR_REF(panel);
     }
-
-private:
-    HookContext& hookContext;
 };

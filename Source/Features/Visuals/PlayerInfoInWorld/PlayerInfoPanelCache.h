@@ -3,10 +3,7 @@
 template <typename HookContext>
 class PlayerInfoPanelCache {
 public:
-    explicit PlayerInfoPanelCache(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void allocateNewEntry() const noexcept
     {
@@ -33,6 +30,4 @@ private:
     {
         return hookContext.playerInfoPanelCachePerHookState();
     }
-
-    HookContext& hookContext;
 };

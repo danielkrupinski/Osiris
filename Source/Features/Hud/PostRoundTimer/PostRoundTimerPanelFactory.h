@@ -7,10 +7,7 @@
 template <typename HookContext>
 class PostRoundTimerPanelFactory {
 public:
-    explicit PostRoundTimerPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     decltype(auto) createCountdownContainerPanel(auto&& parentPanel) const
     {
@@ -33,7 +30,4 @@ public:
         panel.setTextAlign(kTextAlign);
         return VALUE_OR_REF(panel);
     }
-
-private:
-    HookContext& hookContext;
 };

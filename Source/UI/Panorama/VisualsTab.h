@@ -19,10 +19,7 @@
 template <typename HookContext>
 class VisualsTab {
 public:
-    explicit VisualsTab(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void init(auto&& guiPanel) const noexcept
     {
@@ -281,6 +278,4 @@ private:
             return GET_CONFIG_VAR(model_glow_vars::GlowOnlyEnemies) ? 0 : 1;
         return 2;
     }
-
-    HookContext& hookContext;
 };

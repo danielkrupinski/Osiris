@@ -12,10 +12,7 @@
 template <typename HookContext>
 class BombTimerPanel {
 public:
-    explicit BombTimerPanel(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void showAndUpdate(auto&& tickingC4) const
     {
@@ -84,6 +81,4 @@ private:
     {
         return hookContext.template make<PanoramaUiEngine>();
     }
-
-    HookContext& hookContext;
 };

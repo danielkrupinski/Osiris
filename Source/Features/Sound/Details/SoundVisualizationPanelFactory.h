@@ -15,10 +15,7 @@
 template <typename HookContext>
 class SoundVisualizationPanelFactory {
 public:
-    SoundVisualizationPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) createSoundVisualizationPanel(auto&& parentPanel, const SoundVisualizationPanelProperties& properties) const noexcept
     {
@@ -68,6 +65,4 @@ private:
 
     static constexpr auto kWidth{256};
     static constexpr auto kHeight{256};
-
-    HookContext& hookContext;
 };

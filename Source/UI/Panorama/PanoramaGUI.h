@@ -98,10 +98,7 @@ private:
 template <typename HookContext>
 class PanoramaGUI {
 public:
-    explicit PanoramaGUI(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void init(auto&& mainMenu) noexcept
     {
@@ -273,6 +270,4 @@ private:
     {
         return hookContext.panoramaGuiState();
     }
-
-    HookContext& hookContext;
 };

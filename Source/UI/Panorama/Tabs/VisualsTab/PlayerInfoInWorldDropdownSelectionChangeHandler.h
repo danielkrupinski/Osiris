@@ -6,10 +6,7 @@
 
 template <typename HookContext>
 struct PlayerInfoInWorldDropdownSelectionChangeHandler {
-    explicit PlayerInfoInWorldDropdownSelectionChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void onSelectionChanged(int selectedIndex)
     {
@@ -27,7 +24,4 @@ struct PlayerInfoInWorldDropdownSelectionChangeHandler {
         if (onlyEnemies.has_value())
             SET_CONFIG_VAR(player_info_vars::OnlyEnemies, *onlyEnemies);
     }
-
-private:
-    HookContext& hookContext;
 };

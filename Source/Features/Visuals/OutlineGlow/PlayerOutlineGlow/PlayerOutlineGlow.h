@@ -15,10 +15,7 @@
 template <typename HookContext>
 class PlayerOutlineGlow {
 public:
-    explicit PlayerOutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -121,6 +118,4 @@ private:
         default: return {};
         }
     }
-
-    HookContext& hookContext;
 };

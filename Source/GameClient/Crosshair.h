@@ -8,10 +8,7 @@
 template <typename HookContext>
 class Crosshair {
 public:
-    explicit Crosshair(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] Optional<cs2::Color> getColor() const
     {
@@ -22,7 +19,4 @@ public:
             return cs2::Color{static_cast<std::uint8_t>(*r), static_cast<std::uint8_t>(*g), static_cast<std::uint8_t>(*b)};
         return {};
     }
-
-private:
-    HookContext& hookContext;
 };

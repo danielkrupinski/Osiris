@@ -23,10 +23,7 @@
 template <typename HookContext>
 class Config {
 public:
-    explicit Config(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void init() noexcept
     {
@@ -292,6 +289,4 @@ private:
         writeIndex += configTempFileSuffix.length();
         state().pathToConfigTempFile.get()[writeIndex++] = 0;
     }
-
-    HookContext& hookContext;
 };

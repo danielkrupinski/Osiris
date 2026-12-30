@@ -7,10 +7,7 @@
 template <typename HookContext>
 class FileSystem {
 public:
-    explicit FileSystem(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) fileNames() const noexcept
     {
@@ -24,6 +21,4 @@ private:
             return *fileSystemPointer;
         return nullptr;
     }
-
-    HookContext& hookContext;
 };

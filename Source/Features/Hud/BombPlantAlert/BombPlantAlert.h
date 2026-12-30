@@ -15,10 +15,7 @@
 template <typename HookContext>
 class BombPlantAlert {
 public:
-    explicit BombPlantAlert(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] Visibility show(auto&& playerPawn) const
     {
@@ -129,6 +126,4 @@ private:
     {
         return hookContext.featuresStates().hudFeaturesStates.bombPlantAlertState;
     }
-
-    HookContext& hookContext;
 };

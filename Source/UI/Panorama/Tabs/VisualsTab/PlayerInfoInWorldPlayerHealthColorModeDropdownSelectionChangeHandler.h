@@ -5,10 +5,7 @@
 
 template <typename HookContext>
 struct PlayerInfoInWorldPlayerHealthColorModeDropdownSelectionChangeHandler {
-    explicit PlayerInfoInWorldPlayerHealthColorModeDropdownSelectionChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void onSelectionChanged(int selectedIndex)
     {
@@ -21,7 +18,4 @@ struct PlayerInfoInWorldPlayerHealthColorModeDropdownSelectionChangeHandler {
 
         SET_CONFIG_VAR(player_info_vars::PlayerHealthColorMode, colorMode);
     }
-
-private:
-    HookContext& hookContext;
 };

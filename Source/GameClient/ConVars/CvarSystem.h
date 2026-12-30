@@ -8,10 +8,7 @@
 template <typename HookContext>
 class CvarSystem {
 public:
-    explicit CvarSystem(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] cs2::ConVar* findConVar(const char* name) const noexcept
     {
@@ -80,6 +77,4 @@ private:
             return *cvarPointer;
         return nullptr;
     }
-
-    HookContext& hookContext;
 };

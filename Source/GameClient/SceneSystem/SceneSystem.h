@@ -5,10 +5,7 @@
 template <typename HookContext>
 class SceneSystem {
 public:
-    explicit SceneSystem(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void deleteSceneObject(auto&& sceneObject) const noexcept
     {
@@ -39,6 +36,4 @@ private:
     {
         return hookContext.patternSearchResults().template get<AllocateAttributeListFunctionPointer>();
     }
-
-    HookContext& hookContext;
 };

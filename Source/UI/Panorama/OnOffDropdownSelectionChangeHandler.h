@@ -4,10 +4,7 @@
 
 template <typename HookContext, typename ConfigVariable>
 struct OnOffDropdownSelectionChangeHandler {
-    explicit OnOffDropdownSelectionChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void onSelectionChanged(int selectedIndex)
     {
@@ -19,7 +16,4 @@ struct OnOffDropdownSelectionChangeHandler {
         }
         SET_CONFIG_VAR(ConfigVariable, isOn);
     }
-
-private:
-    HookContext& hookContext;
 };

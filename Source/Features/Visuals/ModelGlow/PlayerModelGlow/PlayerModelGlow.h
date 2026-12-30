@@ -22,10 +22,7 @@ std::uint64_t PlayerPawn_sceneObjectUpdater(cs2::C_CSPlayerPawn* playerPawn, voi
 template <typename HookContext>
 class PlayerModelGlow {
 public:
-    explicit PlayerModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -142,6 +139,4 @@ private:
         default: return {};
         }
     }
-
-    HookContext& hookContext;
 };

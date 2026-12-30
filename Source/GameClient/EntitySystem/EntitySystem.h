@@ -15,10 +15,7 @@
 template <typename HookContext>
 class EntitySystem {
 public:
-    explicit EntitySystem(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) getEntityIdentityFromHandle(cs2::CEntityHandle handle) const noexcept
     {
@@ -105,6 +102,4 @@ private:
     {
         return hookContext.patternSearchResults().template get<OffsetToEntityClasses>().of(entitySystem()).get();
     }
-
-    HookContext& hookContext;
 };

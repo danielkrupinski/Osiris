@@ -11,10 +11,7 @@
 template <typename HookContext>
 class GrenadeProjectileModelGlow {
 public:
-    explicit GrenadeProjectileModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -36,7 +33,4 @@ public:
         default: return {};
         }
     }
-
-private:
-    HookContext& hookContext;
 };

@@ -14,10 +14,7 @@
 template <typename HookContext>
 class RenderingHookEntityLoop {
 public:
-    explicit RenderingHookEntityLoop(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void run() const noexcept
     {
@@ -72,6 +69,4 @@ private:
     {
         hookContext.template make<OutlineGlow>().applyGlow()(Glow{hookContext}, std::forward<Args>(args)...);
     }
-
-    HookContext& hookContext;
 };

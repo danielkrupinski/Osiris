@@ -17,10 +17,7 @@ std::uint64_t Weapon_sceneObjectUpdater(cs2::C_CSWeaponBase* weapon, void* unkno
 template <typename HookContext>
 class WeaponModelGlow {
 public:
-    explicit WeaponModelGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -64,6 +61,4 @@ private:
     {
         return hookContext.featuresStates().visualFeaturesStates.modelGlowState;
     }
-
-    HookContext& hookContext;
 };

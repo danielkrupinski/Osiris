@@ -9,10 +9,7 @@
 template <typename HookContext>
 class GameMemoryValidator {
 public:
-    explicit GameMemoryValidator(HookContext& hookContext)
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] MemoryValidationStatus checkSoundChannelInfo1SizeValid()
     {
@@ -47,6 +44,4 @@ private:
 
         return MemoryValidationStatus::Unvalidated;
     }
-
-    HookContext& hookContext;
 };

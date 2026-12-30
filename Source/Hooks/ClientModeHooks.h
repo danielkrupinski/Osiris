@@ -12,10 +12,7 @@ float ClientModeHook_getViewmodelFov(cs2::ClientModeCSNormal* thisptr) noexcept;
 template <typename HookContext>
 class ClientModeHooks {
 public:
-    explicit ClientModeHooks(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] cs2::ClientModeCSNormal::GetViewmodelFov* originalGetViewmodelFov() const noexcept
     {
@@ -51,6 +48,4 @@ private:
     {
         return hookContext.hooks().clientModeVmtSwapper;
     }
-
-    HookContext& hookContext;
 };

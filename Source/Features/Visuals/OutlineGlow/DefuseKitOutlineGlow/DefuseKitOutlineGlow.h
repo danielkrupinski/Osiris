@@ -8,10 +8,7 @@
 template <typename HookContext>
 class DefuseKitOutlineGlow {
 public:
-    explicit DefuseKitOutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -27,7 +24,4 @@ public:
     {
         return outline_glow_params::kDefuseKitGlowRange;
     }
-
-private:
-    HookContext& hookContext;
 };

@@ -13,10 +13,7 @@
 template <typename HookContext>
 class PostRoundTimer {
 public:
-    explicit PostRoundTimer(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] Visibility update() const
     {
@@ -69,6 +66,4 @@ private:
     {
         return hookContext.template make<PostRoundTimerPanel>();
     }
-
-    HookContext& hookContext;
 };

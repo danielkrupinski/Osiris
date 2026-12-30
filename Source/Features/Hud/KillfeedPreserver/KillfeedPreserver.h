@@ -8,10 +8,7 @@
 template <typename HookContext>
 class KillfeedPreserver {
 public:
-    explicit KillfeedPreserver(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void run() const
     {
@@ -33,6 +30,4 @@ private:
                 deathNotice.markAsJustSpawned();
         };
     }
-
-    HookContext& hookContext;
 };

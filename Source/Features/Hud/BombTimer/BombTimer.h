@@ -10,10 +10,7 @@
 template <typename HookContext>
 class BombTimer {
 public:
-    explicit BombTimer(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] Visibility update() const
     {
@@ -74,6 +71,4 @@ private:
     {
         return hookContext.featuresStates().hudFeaturesStates.bombTimerState;
     }
-
-    HookContext& hookContext;
 };

@@ -6,16 +6,10 @@
 template <typename HookContext>
 class PlayerControllerForModelGlowPreview {
 public:
-    explicit PlayerControllerForModelGlowPreview(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] Optional<cs2::CCSPlayerController::m_iCompTeammateColor> playerColorIndex() const noexcept
     {
         return hookContext.playerModelGlowPreviewState().previewPlayerColorIndex;
     }
-
-private:
-    HookContext& hookContext;
 };

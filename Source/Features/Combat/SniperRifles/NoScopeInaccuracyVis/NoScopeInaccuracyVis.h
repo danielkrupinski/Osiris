@@ -11,10 +11,7 @@
 template <typename HookContext>
 class NoScopeInaccuracyVis {
 public:
-    NoScopeInaccuracyVis(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void update() const
     {
@@ -90,6 +87,4 @@ private:
     {
         return hookContext.featuresStates().noScopeInaccuracyVisState;
     }
-    
-    HookContext& hookContext;
 };

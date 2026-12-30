@@ -5,10 +5,7 @@
 
 template <typename HookContext>
 struct PlayerOutlineGlowColorModeDropdownSelectionChangeHandler {
-    explicit PlayerOutlineGlowColorModeDropdownSelectionChangeHandler(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void onSelectionChanged(int selectedIndex)
     {
@@ -24,7 +21,4 @@ struct PlayerOutlineGlowColorModeDropdownSelectionChangeHandler {
 
         SET_CONFIG_VAR(outline_glow_vars::PlayerGlowColorMode, colorMode);
     }
-
-private:
-    HookContext& hookContext;
 };

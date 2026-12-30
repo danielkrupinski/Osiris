@@ -12,10 +12,7 @@
 
 template <typename HookContext>
 struct PanelFactory {
-    explicit PanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] decltype(auto) createPanel(cs2::CUIPanel* parentPanel, const char* id = "") noexcept
     {
@@ -71,6 +68,4 @@ private:
     {
         return hookContext.patternSearchResults().template get<LabelPanelObjectSize>();
     }
-
-    HookContext& hookContext;
 };

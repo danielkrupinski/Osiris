@@ -15,10 +15,7 @@
 template <typename HookContext>
 class PlayerModelGlowPreview {
 public:
-    explicit PlayerModelGlowPreview(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void setPreviewPlayerTT(auto&& previewPlayer) const noexcept
     {
@@ -208,6 +205,4 @@ private:
     {
         return hookContext.playerModelGlowPreviewState();
     }
-
-    HookContext& hookContext;
 };

@@ -11,10 +11,7 @@
 template <typename HookContext>
 class PostRoundTimerPanel {
 public:
-    explicit PostRoundTimerPanel(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void showAndUpdate() const
     {
@@ -83,6 +80,4 @@ private:
     {
         return hookContext.featuresStates().hudFeaturesStates.postRoundTimerState;
     }
-
-    HookContext& hookContext;
 };

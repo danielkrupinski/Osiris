@@ -9,10 +9,7 @@
 template <typename HookContext>
 class HostageOutlineGlow {
 public:
-    explicit HostageOutlineGlow(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     [[nodiscard]] bool enabled() const
     {
@@ -23,7 +20,4 @@ public:
     {
         return GET_CONFIG_VAR(outline_glow_vars::HostageHue);
     }
-
-private:
-    HookContext& hookContext;
 };

@@ -9,10 +9,7 @@
 template <typename HookContext>
 class BombStatusPanel {
 public:
-    explicit BombStatusPanel(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void hide()
     {
@@ -67,6 +64,4 @@ private:
             return VALUE_OR_REF(invisiblePanel);
         };
     }
-    
-    HookContext& hookContext;
 };

@@ -9,10 +9,7 @@
 template <typename HookContext>
 class DefusingAlertPanelFactory {
 public:
-    explicit DefusingAlertPanelFactory(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     decltype(auto) createContainerPanel(auto&& parentPanel) const
     {
@@ -65,7 +62,4 @@ public:
         panel.setTextAlign(kTextAlign);
         return VALUE_OR_REF(panel);
     }
-
-private:
-    HookContext& hookContext;
 };

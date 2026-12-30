@@ -7,10 +7,7 @@
 template <typename HookContext>
 class PanoramaUiEngine {
 public:
-    explicit PanoramaUiEngine(HookContext& hookContext) noexcept
-        : hookContext{hookContext}
-    {
-    }
+    HookContext& hookContext;
 
     void runScript(cs2::CUIPanel* contextPanel, const char* scriptSource) noexcept
     {
@@ -60,6 +57,4 @@ private:
         if (clientPanel && hookContext.patternSearchResults().template get<OnDeletePanelFunctionPointer>() && thisptr())
             hookContext.patternSearchResults().template get<OnDeletePanelFunctionPointer>()(*thisptr(), clientPanel);
     }
-
-    HookContext& hookContext;
 };
