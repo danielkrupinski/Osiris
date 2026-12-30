@@ -220,7 +220,7 @@ private:
         mkdir(hookContext.osirisDirectoryPath().get(), 0777);
         mkdir(state().pathToConfigDirectory.get(), 0777);
 
-        if (const auto fd = LinuxPlatformApi::open(state().pathToConfigTempFile.get(), O_CREAT | O_WRONLY, 0666); fd >= 0) {
+        if (const auto fd = LinuxPlatformApi::open(state().pathToConfigTempFile.get(), O_CREAT | O_WRONLY | O_TRUNC, 0666); fd >= 0) {
             if (std::cmp_equal(LinuxPlatformApi::write(fd, state().fileOperationBuffer, numberOfBytesToWrite), numberOfBytesToWrite))
                 rename(state().pathToConfigTempFile.get(), state().pathToConfigFile.get());
             LinuxPlatformApi::close(fd);
