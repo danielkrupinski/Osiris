@@ -6,4 +6,4 @@ WarningsAsErrors: >
   readability-function-cognitive-complexity
 CheckOptions:
   - key: readability-function-cognitive-complexity.Threshold
-    value: 21
+    value: 11
