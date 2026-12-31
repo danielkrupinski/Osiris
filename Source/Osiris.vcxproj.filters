@@ -339,9 +339,6 @@
     <ClInclude Include="Platform\Windows\PortableExecutable.h">
       <Filter>Platform\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="Platform\Windows\UserDocumentsFolderPath.h">
-      <Filter>Platform\Windows</Filter>
-    </ClInclude>
     <ClInclude Include="Platform\Windows\Win.h">
       <Filter>Platform\Windows</Filter>
     </ClInclude>
@@ -359,12 +356,6 @@
     </ClInclude>
     <ClInclude Include="Platform\Windows\DLLs\Shell32Dll.h">
       <Filter>Platform\Windows\DLLs</Filter>
-    </ClInclude>
-    <ClInclude Include="Platform\Macros\CallingConventions.h">
-      <Filter>Platform\Macros</Filter>
-    </ClInclude>
-    <ClInclude Include="Platform\Macros\CallStack.h">
-      <Filter>Platform\Macros</Filter>
     </ClInclude>
     <ClInclude Include="Platform\Macros\IsPlatform.h">
       <Filter>Platform\Macros</Filter>
@@ -402,9 +393,6 @@
     <ClInclude Include="Utils\FieldOffset.h">
       <Filter>Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Utils\FlagsBuilder.h">
-      <Filter>Utils</Filter>
-    </ClInclude>
     <ClInclude Include="Utils\GenericFunctionPointer.h">
       <Filter>Utils</Filter>
     </ClInclude>
@@ -418,9 +406,6 @@
       <Filter>Utils</Filter>
     </ClInclude>
     <ClInclude Include="Utils\Pad.h">
-      <Filter>Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Utils\ReturnAddress.h">
       <Filter>Utils</Filter>
     </ClInclude>
     <ClInclude Include="Utils\StringBuilder.h">
@@ -523,13 +508,7 @@
     <ClInclude Include="Features\Sound\SoundFeatures.h">
       <Filter>Features\Sound</Filter>
     </ClInclude>
-    <ClInclude Include="Utils\LazyInitialized.h">
-      <Filter>Utils</Filter>
-    </ClInclude>
     <ClInclude Include="Utils\DynamicArray.h">
-      <Filter>Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Utils\BitFlags.h">
       <Filter>Utils</Filter>
     </ClInclude>
     <ClInclude Include="Features\Sound\BombPlantVisualizer.h">
@@ -660,12 +639,6 @@
     </ClInclude>
     <ClInclude Include="Platform\Windows\FileSystem\WindowsFileSystem.h">
       <Filter>Platform\Windows\FileSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Platform\Windows\FileSystem\WindowsInputFile.h">
-      <Filter>Platform\Windows\FileSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Platform\Windows\NtHandle.h">
-      <Filter>Platform\Windows</Filter>
     </ClInclude>
     <ClInclude Include="MemorySearch\PatternSearchResult.h">
       <Filter>MemorySearch</Filter>

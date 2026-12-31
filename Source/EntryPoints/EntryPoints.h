@@ -2,7 +2,6 @@
 
 #include "GlobalContext/GlobalContext.h"
 #include "Hooks/PeepEventsHook.h"
-#include "Utils/ReturnAddress.h"
 
 [[NOINLINE]] void finishInit(auto& hookContext)
 {
