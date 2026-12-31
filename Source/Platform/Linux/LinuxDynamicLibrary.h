@@ -62,37 +62,44 @@ public:
 private:
     [[nodiscard]] [[NOINLINE]] MemorySection getSection(const char* sectionName) const noexcept
     {
+        const auto linkMap = getLinkMap();
+        if (!linkMap)
+            return {};
+
+        const auto fd = LinuxPlatformApi::open(linkMap->l_name, O_RDONLY);
+        if (fd < 0)
+            return {};
+
+        struct stat st;
+        if (LinuxPlatformApi::fstat(fd, &st) != 0) {
+            LinuxPlatformApi::close(fd);
+            return {};
+        }
+    
+        const auto map = LinuxPlatformApi::mmap(nullptr, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+        LinuxPlatformApi::close(fd);
+        if (map == MAP_FAILED)
+            return {};
+
+        const auto ehdr = (ElfW(Ehdr)*)map;
+        const auto shdrs = (ElfW(Shdr)*)(std::uintptr_t(ehdr) + ehdr->e_shoff);
+        const auto strTab = (const char*)(std::uintptr_t(ehdr) + shdrs[ehdr->e_shstrndx].sh_offset);
+
         void* base = nullptr;
         std::size_t size = 0;
+        for (auto i = 0; i < ehdr->e_shnum; ++i) {
+            const auto shdr = (ElfW(Shdr)*)(std::uintptr_t(shdrs) + i * ehdr->e_shentsize);
 
-        const auto linkMap = getLinkMap();
-        if (linkMap) {
-            if (const auto fd = LinuxPlatformApi::open(linkMap->l_name, O_RDONLY); fd >= 0) {
-                if (struct stat st; LinuxPlatformApi::fstat(fd, &st) == 0) {
-                    if (const auto map = LinuxPlatformApi::mmap(nullptr, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0); map != MAP_FAILED) {
-                        const auto ehdr = (ElfW(Ehdr)*)map;
-                        const auto shdrs = (ElfW(Shdr)*)(std::uintptr_t(ehdr) + ehdr->e_shoff);
-                        const auto strTab = (const char*)(std::uintptr_t(ehdr) + shdrs[ehdr->e_shstrndx].sh_offset);
+            if (std::strcmp(strTab + shdr->sh_name, sectionName) != 0)
+                continue;
 
-                        for (auto i = 0; i < ehdr->e_shnum; ++i) {
-                            const auto shdr = (ElfW(Shdr)*)(std::uintptr_t(shdrs) + i * ehdr->e_shentsize);
-
-                            if (std::strcmp(strTab + shdr->sh_name, sectionName) != 0)
-                                continue;
-
-                            base = (void*)(linkMap->l_addr + shdr->sh_addr);
-                            size = shdr->sh_size;
-                            LinuxPlatformApi::munmap(map, st.st_size);
-                            LinuxPlatformApi::close(fd);
-                            break;
-                        }
-                        LinuxPlatformApi::munmap(map, st.st_size);
-                    }
-                }
-                LinuxPlatformApi::close(fd);
-            }
+            base = (void*)(linkMap->l_addr + shdr->sh_addr);
+            size = shdr->sh_size;
+            break;
         }
-        return MemorySection{ std::span{ reinterpret_cast<const std::byte*>(base), size } };
+
+        LinuxPlatformApi::munmap(map, st.st_size);
+        return MemorySection{std::span{reinterpret_cast<const std::byte*>(base), size}};
     }
 
     [[nodiscard]] void* getModuleHandle(const char* libraryName)
