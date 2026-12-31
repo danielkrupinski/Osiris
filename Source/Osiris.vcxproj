@@ -459,8 +459,6 @@
     <ClInclude Include="OutlineGlow\GlowSceneObjectsState.h" />
     <ClInclude Include="OutlineGlow\GlowSceneObjectState.h" />
     <ClInclude Include="Platform\DynamicLibrary.h" />
-    <ClInclude Include="Platform\Macros\CallingConventions.h" />
-    <ClInclude Include="Platform\Macros\CallStack.h" />
     <ClInclude Include="Platform\Macros\FunctionAttributes.h" />
     <ClInclude Include="Platform\Macros\IsCompiler.h" />
     <ClInclude Include="Platform\Macros\IsPlatform.h" />
@@ -475,8 +473,6 @@
     <ClInclude Include="Platform\Windows\DLLs\CombaseDll.h" />
     <ClInclude Include="Platform\Windows\DLLs\Shell32Dll.h" />
     <ClInclude Include="Platform\Windows\FileSystem\WindowsFileSystem.h" />
-    <ClInclude Include="Platform\Windows\FileSystem\WindowsInputFile.h" />
-    <ClInclude Include="Platform\Windows\NtHandle.h" />
     <ClInclude Include="Platform\Windows\PebLdr.h" />
     <ClInclude Include="Platform\Windows\PortableExecutable.h" />
     <ClInclude Include="Platform\Windows\RTTI\RttiCompleteObjectLocator.h" />
@@ -487,7 +483,6 @@
     <ClInclude Include="Platform\Windows\Syscalls\SyscallParams.h" />
     <ClInclude Include="Platform\Windows\Syscalls\WindowsSyscallIndex.h" />
     <ClInclude Include="Platform\Windows\Syscalls\WindowsSyscalls.h" />
-    <ClInclude Include="Platform\Windows\UserDocumentsFolderPath.h" />
     <ClInclude Include="Platform\Windows\Win.h" />
     <ClInclude Include="Platform\Windows\WindowsDynamicLibrary.h" />
     <ClInclude Include="Platform\Windows\WindowsMemory.h" />
@@ -520,7 +515,6 @@
     <ClInclude Include="UI\Panorama\Tabs\VisualsTab\ViewmodelModPreviewPanelState.h" />
     <ClInclude Include="UI\Panorama\VisualsTab.h" />
     <ClInclude Include="Utils\Align.h" />
-    <ClInclude Include="Utils\BitFlags.h" />
     <ClInclude Include="Utils\Bits.h" />
     <ClInclude Include="Utils\CharUtils.h" />
     <ClInclude Include="Utils\ColorUtils.h" />
@@ -529,13 +523,11 @@
     <ClInclude Include="Utils\EnumFlags.h" />
     <ClInclude Include="Utils\FieldFieldOffset.h" />
     <ClInclude Include="Utils\FieldOffset.h" />
-    <ClInclude Include="Utils\FlagsBuilder.h" />
     <ClInclude Include="Utils\GenericFunctionPointer.h" />
     <ClInclude Include="Utils\GenericPointer.h" />
     <ClInclude Include="Utils\HexChars.h" />
     <ClInclude Include="Utils\IdentityMacro.h" />
     <ClInclude Include="Utils\InRange.h" />
-    <ClInclude Include="Utils\LazyInitialized.h" />
     <ClInclude Include="Utils\ValueOrRef.h" />
     <ClInclude Include="Utils\ManuallyDestructible.h" />
     <ClInclude Include="Utils\MemorySection.h" />
@@ -543,7 +535,6 @@
     <ClInclude Include="Utils\Optional.h" />
     <ClInclude Include="Utils\OptionalPointee.h" />
     <ClInclude Include="Utils\Pad.h" />
-    <ClInclude Include="Utils\ReturnAddress.h" />
     <ClInclude Include="Utils\StringBuilder.h" />
     <ClInclude Include="Utils\StringParser.h" />
     <ClInclude Include="Utils\StrongTypeAlias.h" />
