@@ -67,6 +67,6 @@ private:
     template <template <typename> typename Glow, typename... Args>
     void applyOutlineGlow(Args&&... args) const
     {
-        hookContext.template make<OutlineGlow>().applyGlow()(Glow{hookContext}, std::forward<Args>(args)...);
+        hookContext.template make<OutlineGlow>().applyGlow(Glow{hookContext}, std::forward<Args>(args)...);
     }
 };

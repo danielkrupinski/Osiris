@@ -45,41 +45,41 @@ protected:
 
 TEST_P(OutlineGlowInactiveTest, DefuseKit) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowDefuseKits>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
+    outlineGlow.applyGlow(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, DroppedBomb) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowDroppedBomb>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(DroppedBombOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
+    outlineGlow.applyGlow(DroppedBombOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, GrenadeProjectile) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowGrenadeProjectiles>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(GrenadeProjectileOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_FlashbangProjectile>()});
+    outlineGlow.applyGlow(GrenadeProjectileOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_FlashbangProjectile>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, Hostage) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowHostages>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(HostageOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_Hostage>()});
+    outlineGlow.applyGlow(HostageOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_Hostage>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, Player) {
     EXPECT_CALL(mockPlayerPawn, baseEntity()).WillRepeatedly(testing::ReturnRef(mockBaseEntity));
 
     mockConfig.expectGetVariable<outline_glow_vars::GlowPlayers>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
+    outlineGlow.applyGlow(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, TickingBomb) {
     EXPECT_CALL(mockPlantedC4, baseEntity()).WillRepeatedly(testing::ReturnRef(mockBaseEntity));
 
     mockConfig.expectGetVariable<outline_glow_vars::GlowTickingBomb>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(TickingBombOutlineGlow{mockHookContext}, mockPlantedC4, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
+    outlineGlow.applyGlow(TickingBombOutlineGlow{mockHookContext}, mockPlantedC4, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
 }
 
 TEST_P(OutlineGlowInactiveTest, Weapon) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowWeapons>().WillRepeatedly(testing::Return(GetParam().glowEnabled));
-    outlineGlow.applyGlow()(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
+    outlineGlow.applyGlow(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
 }
 
 INSTANTIATE_TEST_SUITE_P(, OutlineGlowInactiveTest, testing::ValuesIn(
@@ -107,7 +107,7 @@ TEST_F(OutlineGlowActiveTest, DefuseKit) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowDefuseKits>(true);
     mockConfig.expectGetVariable<outline_glow_vars::DefuseKitHue>(outline_glow_vars::DefuseKitHue::ValueType{color::HueInteger{190}});
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{127, 233, 255, outline_glow_params::kGlowAlpha}, outline_glow_params::kDefuseKitGlowRange));
-    outlineGlow.applyGlow()(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
+    outlineGlow.applyGlow(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
 }
 
 TEST_F(OutlineGlowActiveTest, DroppedBomb) {
@@ -115,21 +115,21 @@ TEST_F(OutlineGlowActiveTest, DroppedBomb) {
     mockConfig.expectGetVariable<outline_glow_vars::DroppedBombHue>(outline_glow_vars::DroppedBombHue::ValueType{color::HueInteger{102}});
     EXPECT_CALL(mockBaseEntity, hasOwner()).WillOnce(testing::Return(false));
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{165, 255, 127, outline_glow_params::kGlowAlpha}, 0));
-    outlineGlow.applyGlow()(DroppedBombOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
+    outlineGlow.applyGlow(DroppedBombOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_C4>()});
 }
 
 TEST_F(OutlineGlowActiveTest, GrenadeProjectile) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowGrenadeProjectiles>(true);
     mockConfig.expectGetVariable<outline_glow_vars::FlashbangHue>(outline_glow_vars::FlashbangHue::ValueType{color::HueInteger{240}});
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{127, 127, 255, outline_glow_params::kGlowAlpha}, 0));
-    outlineGlow.applyGlow()(GrenadeProjectileOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_FlashbangProjectile>()});
+    outlineGlow.applyGlow(GrenadeProjectileOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_FlashbangProjectile>()});
 }
 
 TEST_F(OutlineGlowActiveTest, Hostage) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowHostages>(true);
     mockConfig.expectGetVariable<outline_glow_vars::HostageHue>(outline_glow_vars::HostageHue::ValueType{color::HueInteger{50}});
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{255, 233, 127, outline_glow_params::kGlowAlpha}, 0));
-    outlineGlow.applyGlow()(HostageOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_Hostage>()});
+    outlineGlow.applyGlow(HostageOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_Hostage>()});
 }
 
 TEST_F(OutlineGlowActiveTest, Player) {
@@ -147,7 +147,7 @@ TEST_F(OutlineGlowActiveTest, Player) {
     EXPECT_CALL(mockPlayerPawn, teamNumber()).WillOnce(testing::Return(TeamNumber::TT));
 
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{255, 204, 127, outline_glow_params::kGlowAlpha}, 0));
-    outlineGlow.applyGlow()(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
+    outlineGlow.applyGlow(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
 }
 
 TEST_F(OutlineGlowActiveTest, TickingBomb) {
@@ -156,14 +156,14 @@ TEST_F(OutlineGlowActiveTest, TickingBomb) {
     EXPECT_CALL(mockPlantedC4, baseEntity()).WillRepeatedly(testing::ReturnRef(mockBaseEntity));
     EXPECT_CALL(mockPlantedC4, isTicking()).WillOnce(testing::Return(true));
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{197, 255, 127, outline_glow_params::kGlowAlpha}, 0));
-    outlineGlow.applyGlow()(TickingBombOutlineGlow{mockHookContext}, mockPlantedC4, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
+    outlineGlow.applyGlow(TickingBombOutlineGlow{mockHookContext}, mockPlantedC4, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CPlantedC4>()});
 }
 
 TEST_F(OutlineGlowActiveTest, Weapon) {
     mockConfig.expectGetVariable<outline_glow_vars::GlowWeapons>(true);
     EXPECT_CALL(mockBaseEntity, hasOwner()).WillOnce(testing::Return(false));
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(outline_glow_params::kFallbackColor, outline_glow_params::kWeaponGlowRange));
-    outlineGlow.applyGlow()(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
+    outlineGlow.applyGlow(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_DEagle>()});
 }
 
 class OutlineGlowNonDefaultAlphaTest : public OutlineGlowActiveTest {
@@ -184,7 +184,7 @@ TEST_F(OutlineGlowNonDefaultAlphaTest, ImmunePlayerHasCorrectAlpha) {
     EXPECT_CALL(mockPlayerPawn, baseEntity()).WillRepeatedly(testing::ReturnRef(mockBaseEntity));
 
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{127, 255, 127, outline_glow_params::kImmunePlayerGlowAlpha}, 0));
-    outlineGlow.applyGlow()(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
+    outlineGlow.applyGlow(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
 }
 
 TEST_F(OutlineGlowNonDefaultAlphaTest, ImmunePlayerHasCorrectFallbackColorAlpha) {
@@ -201,7 +201,7 @@ TEST_F(OutlineGlowNonDefaultAlphaTest, ImmunePlayerHasCorrectFallbackColorAlpha)
     EXPECT_CALL(mockPlayerPawn, baseEntity()).WillRepeatedly(testing::ReturnRef(mockBaseEntity));
 
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{191, 191, 191, outline_glow_params::kImmunePlayerGlowAlpha}, 0));
-    outlineGlow.applyGlow()(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
+    outlineGlow.applyGlow(PlayerOutlineGlow{mockHookContext}, mockPlayerPawn, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_CSPlayerPawn>()});
 }
 
 class OutlineGlowNonDefaultRangeTest : public OutlineGlowActiveTest {
@@ -212,7 +212,7 @@ TEST_F(OutlineGlowNonDefaultRangeTest, NonDefaultGlowRangeIsUsedForDefuseKits) {
     mockConfig.expectGetVariable<outline_glow_vars::DefuseKitHue>(outline_glow_vars::DefuseKitHue::ValueType{color::HueInteger{188}});
 
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{127, 238, 255, outline_glow_params::kGlowAlpha}, outline_glow_params::kDefuseKitGlowRange));
-    outlineGlow.applyGlow()(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
+    outlineGlow.applyGlow(DefuseKitOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::CBaseAnimGraph>()});
 }
 
 TEST_F(OutlineGlowNonDefaultRangeTest, NonDefaultGlowRangeIsUsedForWeapons) {
@@ -221,5 +221,5 @@ TEST_F(OutlineGlowNonDefaultRangeTest, NonDefaultGlowRangeIsUsedForWeapons) {
 
     EXPECT_CALL(mockBaseEntity, hasOwner()).WillOnce(testing::Return(false));
     EXPECT_CALL(mockBaseEntity, applyGlowRecursively(cs2::Color{255, 233, 127, outline_glow_params::kGlowAlpha}, outline_glow_params::kWeaponGlowRange));
-    outlineGlow.applyGlow()(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_MolotovGrenade>()});
+    outlineGlow.applyGlow(WeaponOutlineGlow{mockHookContext}, mockBaseEntity, EntityTypeInfo{EntityTypeInfo::indexOf<cs2::C_MolotovGrenade>()});
 }

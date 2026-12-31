@@ -25,18 +25,16 @@ class OutlineGlow {
 public:
     HookContext& hookContext;
 
-    [[nodiscard]] auto applyGlow() const noexcept
+    void applyGlow(auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) const
     {
-        return [this](auto&& glow, auto&& entity, EntityTypeInfo entityTypeInfo) {
-            if (!GET_CONFIG_VAR(outline_glow_vars::Enabled) || !glow.enabled())
-                return;
+        if (!GET_CONFIG_VAR(outline_glow_vars::Enabled) || !glow.enabled())
+            return;
 
-            if (!entityTypeInfo.isModelEntity() || entity.baseEntity().template as<BaseModelEntity>().glowProperty().isGlowing().valueOr(false))
-                return;
+        if (!entityTypeInfo.isModelEntity() || entity.baseEntity().template as<BaseModelEntity>().glowProperty().isGlowing().valueOr(false))
+            return;
 
-            if (shouldApplyGlow(glow, entityTypeInfo, entity))
-                entity.baseEntity().applyGlowRecursively(getGlowColor(glow, entity, entityTypeInfo), getGlowRange(glow));
-        };
+        if (shouldApplyGlow(glow, entityTypeInfo, entity))
+            entity.baseEntity().applyGlowRecursively(getGlowColor(glow, entity, entityTypeInfo), getGlowRange(glow));
     }
 
     void onUnload() const noexcept
