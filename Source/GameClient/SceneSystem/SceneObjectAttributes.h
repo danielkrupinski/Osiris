@@ -22,14 +22,7 @@ public:
             return;
 
         float float4[]{value, value, value, value};
-#if IS_WIN64()
-        hookContext.patternSearchResults().template get<SetSceneObjectAttributeFloat4>()(&attributes->floatAttributes, attributeNameHash, float4);
-#elif IS_LINUX()
-        double temp[2];
-        static_assert(sizeof(float4) == sizeof(temp));
-        std::memcpy(&temp, &float4, sizeof(float4));
-        hookContext.patternSearchResults().template get<SetSceneObjectAttributeFloat4>()(&attributes->floatAttributes, attributeNameHash, temp[0], temp[1]);
-#endif
+        setAttributeFloat4(attributeNameHash, float4);
     }
 
     void setAttributeColor3(unsigned int attributeNameHash, cs2::Color color) const noexcept
@@ -38,17 +31,26 @@ public:
             return;
 
         float colorFloat[]{color.r() / 255.0f, color.g() / 255.0f, color.b() / 255.0f, 0.0f};
-#if IS_WIN64()
-        hookContext.patternSearchResults().template get<SetSceneObjectAttributeFloat4>()(&attributes->floatAttributes, attributeNameHash, colorFloat);
-#elif IS_LINUX()
-        double temp[2];
-        static_assert(sizeof(colorFloat) == sizeof(temp));
-        std::memcpy(&temp, &colorFloat, sizeof(colorFloat));
-        hookContext.patternSearchResults().template get<SetSceneObjectAttributeFloat4>()(&attributes->floatAttributes, attributeNameHash, temp[0], temp[1]);
-#endif
+        setAttributeFloat4(attributeNameHash, colorFloat);
     }
 
 private:
+    void setAttributeFloat4(unsigned int attributeNameHash, float (&value)[4]) const noexcept
+    {
+        const auto setSceneObjectAttributeFloat4 = hookContext.patternSearchResults().template get<SetSceneObjectAttributeFloat4>();
+        if (!setSceneObjectAttributeFloat4)
+            return;
+
+#if IS_WIN64()
+        setSceneObjectAttributeFloat4(&attributes->floatAttributes, attributeNameHash, value);
+#elif IS_LINUX()
+        double temp[2];
+        static_assert(sizeof(value) == sizeof(temp));
+        std::memcpy(&temp, &value, sizeof(value));
+        setSceneObjectAttributeFloat4(&attributes->floatAttributes, attributeNameHash, temp[0], temp[1]);
+#endif
+    }
+
     HookContext& hookContext;
     cs2::SceneObjectAttributes* attributes;
 };
