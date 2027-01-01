@@ -4,4 +4,5 @@ target_sources(UnitTests PRIVATE
   OptionalTests.cpp
   PatternFinderTests.cpp
   StringBuilderTests.cpp
+  ValueOrRefTests.cpp
 )
