@@ -15,34 +15,21 @@ public:
 
     void run() const
     {
+        auto&& bombStatusPanel = hookContext.template make<BombStatusPanel>();
         if (updateFeaturesReplacingBombStatusPanel() == Visibility::Visible)
-            bombStatusPanel().hide();
+            bombStatusPanel.hide();
         else
-            bombStatusPanel().restore();
+            bombStatusPanel.restore();
     }
 
 private:
     [[nodiscard]] Visibility updateFeaturesReplacingBombStatusPanel() const
     {
-        if (postRoundTimer().update() == Visibility::Visible) {
-            bombTimer().forceHide();
+        auto&& bombTimer = hookContext.template make<BombTimer>();
+        if (hookContext.template make<PostRoundTimer>().update() == Visibility::Visible) {
+            bombTimer.forceHide();
             return Visibility::Visible;
         }
-        return bombTimer().update();
-    }
-
-    [[nodiscard]] decltype(auto) bombStatusPanel() const
-    {
-        return hookContext.template make<BombStatusPanel>();
-    }
-
-    [[nodiscard]] decltype(auto) postRoundTimer() const
-    {
-        return hookContext.template make<PostRoundTimer>();
-    }
-
-    [[nodiscard]] decltype(auto) bombTimer() const
-    {
-        return hookContext.template make<BombTimer>();
+        return bombTimer.update();
     }
 };
